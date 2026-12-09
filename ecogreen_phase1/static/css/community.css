@@ -1,0 +1,346 @@
+.community-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.community-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.community-heading-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #1b684a;
+    border-radius: 12px;
+    background: #103525;
+    color: var(--green-bright);
+    font-size: 21px;
+}
+
+.community-heading .eyebrow {
+    margin-bottom: 3px;
+}
+
+.community-heading h1 {
+    margin: 0;
+    font-size: clamp(23px, 3vw, 30px);
+}
+
+.community-composer {
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+#community-post-form {
+    display: grid;
+    gap: 10px;
+}
+
+#post-message {
+    display: block;
+    width: 100%;
+    min-height: 66px;
+    padding: 14px;
+    resize: vertical;
+    border: 1px solid #2a3830;
+    border-radius: 13px;
+    outline: none;
+    background: #0b100d;
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#post-message::placeholder {
+    color: #829087;
+}
+
+#post-message:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #00b98118;
+}
+
+.composer-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+}
+
+#post-category {
+    min-width: 145px;
+    padding: 8px 11px;
+    border: 1px solid #29372f;
+    border-radius: 999px;
+    outline: none;
+    background: #111a14;
+    color: #dbe6de;
+    font: inherit;
+    font-size: 11px;
+}
+
+.photo-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+#post-photo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.photo-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid #29372f;
+    border-radius: 999px;
+    color: #aebbb2;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.photo-button:hover {
+    border-color: #387451;
+    color: var(--green-bright);
+}
+
+#post-photo:focus-visible + .photo-button {
+    outline: 2px solid var(--green-bright);
+    outline-offset: 3px;
+}
+
+.photo-file-name {
+    max-width: 180px;
+    overflow: hidden;
+    color: #839187;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.post-action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(100deg, #087e58, #00a975);
+    color: #eafff5;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    transition: filter .18s ease, transform .18s ease;
+}
+
+.post-action-button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.community-feed {
+    display: grid;
+    gap: 10px;
+}
+
+.community-post {
+    padding: 13px 14px 10px;
+    border: 1px solid #26332b;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #141b17, #101512);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.post-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 29px;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #087e60;
+    color: #eafff5;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.post-author {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.post-author strong {
+    overflow: hidden;
+    color: #e8eee9;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.post-author small {
+    color: #718076;
+    font-size: 9px;
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 46%;
+    padding: 5px 9px;
+    margin-left: auto;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.category-tree-planting {
+    border-color: #1a6549;
+    background: #103a2a;
+    color: #48d99b;
+}
+
+.category-energy-saving {
+    border-color: #75551f;
+    background: #3a2b16;
+    color: #f0b84e;
+}
+
+.category-waste-reduction {
+    border-color: #245e70;
+    background: #123341;
+    color: #62c6e7;
+}
+
+.category-water-conservation {
+    border-color: #315c91;
+    background: #172c48;
+    color: #8cbcff;
+}
+
+.post-message {
+    margin: 10px 0 11px;
+    color: #d7dfd9;
+    font-size: 11px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.post-photo {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin: 9px 0 12px;
+    border: 1px solid #29372f;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 48px;
+    padding: 4px 8px;
+    border: 1px solid #2a3830;
+    border-radius: 999px;
+    background: #0e1511;
+    color: #a9b6ad;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+}
+
+.like-button:hover,
+.like-button[aria-pressed="true"] {
+    border-color: #7a3e51;
+    color: #ff8298;
+}
+
+.like-heart {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.community-empty {
+    padding: 24px;
+}
+
+.community-empty h2 {
+    margin-bottom: 7px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 520px) {
+    .community-page {
+        max-width: none;
+    }
+
+    .community-composer {
+        padding: 10px;
+    }
+
+    .community-post {
+        padding: 12px 11px 9px;
+    }
+
+    .post-author strong {
+        font-size: 10px;
+    }
+
+    .category-pill {
+        max-width: 44%;
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+
+    .photo-file-name {
+        max-width: 95px;
+    }
+}

@@ -76,12 +76,51 @@ def home():
 
 @app.route("/community")
 def community():
-    return render_template(
-        "placeholder.html",
-        active_page="community",
-        page_title="Community Canvas",
-        page_description="Share environmental actions and see what the community is doing.",
-    )
+        community_posts = [
+            {
+                "name": "Felix Kihiu",
+                "initial": "F",
+                "time": "Today",
+                "category": "Tree Planting",
+                "category_class": "tree-planting",
+                "message": "I planted a tree during Mazingira day in THE ALLIANCE HIGH SCHOOL.",
+                "likes": 1,
+            },
+            {
+                "name": "David Mwangi",
+                "initial": "D",
+                "time": "Today",
+                "category": "Energy Saving",
+                "category_class": "energy-saving",
+                "message": "Switched our dorm to LED bulbs and cut evening power use by a third.",
+                "likes": 17,
+            },
+            {
+                "name": "Brian Otieno",
+                "initial": "B",
+                "time": "Today",
+                "category": "Tree Planting",
+                "category_class": "tree-planting",
+                "message": "Planted 12 indigenous seedlings behind the science block — our Miyawaki micro-forest is taking root! 🌱",
+                "likes": 34,
+            },
+            {
+                "name": "Wangui Kamau",
+                "initial": "W",
+                "time": "Today",
+                "category": "Waste Reduction",
+                "category_class": "waste-reduction",
+                "message": "Led a clean-up at the school gate and took 8 kg of plastic to the county recycling point.",
+                "likes": 21,
+            },
+        ]
+
+        return render_template(
+            "community.html",
+            active_page="community",
+            username="raymondkioko2010",
+            community_posts=community_posts,
+        )
 
 @app.route("/leaderboard")
 def leaderboard():

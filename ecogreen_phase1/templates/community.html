@@ -1,22 +1,97 @@
 {% extends "base.html" %}
 
-{% block title %}Community| EcoGreen{% endblock %}
+{% block title %}Community Canvas | EcoGreen{% endblock %}
 
 {% block head %}
-
- <link rel="stylesheet" href="static/css/dashboard.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/community.css') }}">
 {% endblock %}
-{% block content%}
-<div class = >
 
+{% block content %}
+<section class="community-page">
+    <div class="community-heading">
+        <span class="community-heading-icon" aria-hidden="true">◎</span>
+        <div>
+            <p class="eyebrow">LOCAL IMPACT</p>
+            <h1>Community Canvas</h1>
+        </div>
+    </div>
 
-</div>
+    <section class="community-composer card" aria-label="Share a green action">
+        <form id="community-post-form">
+            <label class="visually-hidden" for="post-message">
+                What green action did you take today?
+            </label>
+            <textarea
+                id="post-message"
+                name="message"
+                maxlength="280"
+                placeholder="What green action did you take today?"
+                required
+            ></textarea>
 
+            <div class="composer-toolbar">
+                <label class="visually-hidden" for="post-category">Action category</label>
+                <select id="post-category" name="category">
+                    <option value="Tree Planting">Tree Planting</option>
+                    <option value="Energy Saving">Energy Saving</option>
+                    <option value="Waste Reduction">Waste Reduction</option>
+                    <option value="Water Conservation">Water Conservation</option>
+                </select>
 
+                <div class="photo-control">
+                    <input id="post-photo" name="photo" type="file" accept="image/*">
+                    <label class="photo-button" for="post-photo">
+                        <span aria-hidden="true">▧</span>
+                        <span>Photo</span>
+                    </label>
+                    <span id="photo-file-name" class="photo-file-name" aria-live="polite"></span>
+                </div>
+            </div>
 
+            <button class="post-action-button" type="submit">
+                <span aria-hidden="true">➤</span>
+                Post an Action
+            </button>
+        </form>
+    </section>
 
+    <section class="community-feed" id="community-feed" aria-label="Community actions">
+        {% for post in community_posts %}
+        <article class="community-post" data-post-card>
+            <header class="post-header">
+                <div class="post-avatar" aria-hidden="true">{{ post.initial }}</div>
+                <div class="post-author">
+                    <strong>{{ post.name }}</strong>
+                    <small>{{ post.time }}</small>
+                </div>
+                <span class="category-pill category-{{ post.category_class }}">
+                    {{ post.category }}
+                </span>
+            </header>
 
+            <p class="post-message">{{ post.message }}</p>
 
+            {% if post.photo_url %}
+            <img class="post-photo" src="{{ post.photo_url }}" alt="Photo attached to {{ post.name }}'s green action">
+            {% endif %}
 
-{% endblock content%}
+            <footer class="post-footer">
+                <button class="like-button" type="button" data-like-button aria-pressed="false">
+                    <span class="like-heart" aria-hidden="true">♡</span>
+                    <span class="like-count">{{ post.likes }}</span>
+                </button>
+            </footer>
+        </article>
+        {% else %}
+        <div class="community-empty card">
+            <h2>No actions have been shared yet.</h2>
+            <p class="muted">Be the first to share a positive action with the community.</p>
+        </div>
+        {% endfor %}
+    </section>
+</section>
+{% endblock %}
 
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/community.js') }}" defer></script>
+{% endblock %}
