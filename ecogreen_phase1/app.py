@@ -8,6 +8,8 @@ from config import Config
 app = Flask(__name__)
 app.config.from_object(Config)
 
+username ="Raymond"
+
 @app.route("/")
 def home():
      
@@ -124,30 +126,142 @@ def community():
 
 @app.route("/leaderboard")
 def leaderboard():
+    podium_members = [
+        {
+            "name": "raymondkioko2010",
+            "points": 9,
+            "rank": 2,
+            "position_label": "2nd",
+            "medal": "second",
+            "medal_icon": "🥈",
+            "is_current_user": True,
+        },
+        {
+            "name": "Anonymous",
+            "points": 50,
+            "rank": 1,
+            "position_label": "1st",
+            "medal": "first",
+            "medal_icon": "👑",
+            "is_current_user": False,
+        },
+        {
+            "name": "khaembalik2011",
+            "points": 5,
+            "rank": 3,
+            "position_label": "3rd",
+            "medal": "third",
+            "medal_icon": "🥉",
+            "is_current_user": False,
+        },
+    ]
+
+    other_members = [
+        {"rank": 4, "name": "Onesmus N.", "points": 5},
+        {"rank": 5, "name": "christine O.", "points": 0},
+        {"rank": 6, "name": "mamicod520", "points": 0},
+        {"rank": 7, "name": "liz_khaemba2011", "points": 0},
+        {"rank": 8, "name": "dadarita22", "points": 0},
+        {"rank": 9, "name": "veronjenga960", "points": 0},
+        {"rank": 10, "name": "Felix K.", "points": -16},
+    ]
+
     return render_template(
-        "placeholder.html",
+        "leaderboard.html",
         active_page="leaderboard",
-        page_title="Leaderboard",
-        page_description="See how EcoGreen members rank by their environmental impact.",
+        username="raymondkioko2010",
+        podium_members=podium_members,
+        other_members=other_members,
     )
 
 @app.route("/convert")
 def convert():
+    exchange_rate = 1.45
+    available_points = 55
+
+    cash_tiers = [
+        {"points": points, "value": points * exchange_rate}
+        for points in [100, 250, 500, 1000, 2500, 5000, 10000]
+    ]
+
+    earning_rates = [
+        {"mode": "Walking", "points": 6.7},
+        {"mode": "Cycling", "points": 2.0},
+        {"mode": "Public Transport", "points": 1.0},
+    ]
+
     return render_template(
-        "placeholder.html",
-        active_page="convert",
-        page_title="EcoPoints Converter",
-        page_description="Explore EcoPoints value, earning rates, and available point tiers.",
+        'convert.html',
+        active_page='convert',
+        available_points=available_points,
+        green_km=11.6,
+        co2_saved=1.7,
+        exchange_rate=exchange_rate,
+        cash_tiers=cash_tiers,
+        earning_rates=earning_rates,
     )
+
+
+# IMPORTANT:
+# If app.py already contains a function named convert(), do not leave two functions
+# registered on /convert. Replace the old route's body or remove the old route first.
+# Values above are screenshot-matching demo data. We will replace them with database
+# values and real transaction validation during the backend phase.
+
 
 @app.route("/notifications")
 def notifications():
+    notification_items = [
+        {
+            "id": 1,
+            "title": "Time to move!",
+            "message": "You haven't tracked a green journey in a while. Start earning EcoPoints now!",
+            "time_label": "3h ago",
+        },
+        {
+            "id": 2,
+            "title": "Time to move!",
+            "message": "You haven't tracked a green journey in a while. Start earning EcoPoints now!",
+            "time_label": "27d ago",
+        },
+        {
+            "id": 3,
+            "title": "Time to move!",
+            "message": "You haven't tracked a green journey in a while. Start earning EcoPoints now!",
+            "time_label": "31d ago",
+        },
+        {
+            "id": 4,
+            "title": "Time to move!",
+            "message": "You haven't tracked a green journey in a while. Start earning EcoPoints now!",
+            "time_label": "37d ago",
+        },
+        {
+            "id": 5,
+            "title": "Time to move!",
+            "message": "You haven't tracked a green journey in a while. Start earning EcoPoints now!",
+            "time_label": "42d ago",
+        },
+        {
+            "id": 6,
+            "title": "Time to move!",
+            "message": "You haven't tracked a green journey in a while. Start earning EcoPoints now!",
+            "time_label": "43d ago",
+        },
+        {
+            "id": 7,
+            "title": "Time to move!",
+            "message": "You haven't tracked a green journey in a while. Start earning EcoPoints now!",
+            "time_label": "43d ago",
+        },
+    ]
+
     return render_template(
-        "placeholder.html",
+        "notifications.html",
+        notification_items=notification_items,
         active_page="notifications",
-        page_title="Notifications",
-        page_description="Your activity updates and EcoGreen announcements will appear here.",
     )
+
 
 @app.route("/settings")
 def settings():

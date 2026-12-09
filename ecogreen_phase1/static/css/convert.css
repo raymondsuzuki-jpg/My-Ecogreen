@@ -1,0 +1,434 @@
+.convert-page {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #edf6f0;
+}
+
+.convert-page * {
+    box-sizing: border-box;
+}
+
+.convert-heading,
+.convert-panel-heading,
+.convert-section-heading,
+.convert-streak-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.convert-heading h1,
+.convert-panel h2,
+.convert-section h2,
+.convert-streak-card h2 {
+    margin: 3px 0 0;
+    color: #f3faf5;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-weight: 750;
+}
+
+.convert-intro {
+    margin: 7px 0 0;
+    color: #8c9b92;
+    font-size: 0.88rem;
+}
+
+.convert-eyebrow {
+    margin: 0;
+    color: #10bd81;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.convert-heading-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid rgba(20, 190, 128, 0.25);
+    border-radius: 15px;
+    background: rgba(10, 166, 111, 0.13);
+    color: #19d795;
+    font-size: 1.5rem;
+}
+
+.convert-balance-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px 24px;
+    border: 1px solid rgba(24, 191, 132, 0.2);
+    border-radius: 20px;
+    background: linear-gradient(112deg, #071b27 0%, #0b1821 55%, #061e1b 100%);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+}
+
+.convert-muted-label {
+    display: block;
+    color: #9caaa3;
+    font-size: 0.76rem;
+}
+
+.convert-balance-value {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 4px;
+    color: #fff;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.convert-balance-value span:first-child {
+    color: #e9be43;
+    font-size: 1.4rem;
+}
+
+.convert-balance-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.convert-balance-metrics div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b9d4c5;
+    font-size: 0.82rem;
+}
+
+.convert-balance-metrics span {
+    color: #22d49a;
+}
+
+.convert-panel,
+.convert-section,
+.convert-streak-card {
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 19px;
+    background: #111714;
+}
+
+.convert-panel-heading {
+    align-items: flex-start;
+}
+
+.convert-currency-select select {
+    max-width: 100%;
+    min-height: 40px;
+    padding: 0 30px 0 12px;
+    border: 1px solid #303c35;
+    border-radius: 11px;
+    outline: none;
+    background: #171f1a;
+    color: #dce9e0;
+    font: inherit;
+    font-size: 0.75rem;
+}
+
+.convert-currency-select select:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.convert-calculator {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 0.8fr);
+    align-items: end;
+    gap: 16px;
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid rgba(70, 95, 255, 0.15);
+    border-radius: 15px;
+    background: linear-gradient(110deg, #080e24, #0b1422);
+}
+
+.convert-input-group span,
+.convert-result span {
+    display: block;
+    margin-bottom: 8px;
+    color: #879cba;
+    font-size: 0.7rem;
+}
+
+.convert-input-group input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid #273550;
+    border-radius: 10px;
+    outline: none;
+    background: #111c31;
+    color: #f5f8ff;
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.convert-input-group input:focus {
+    border-color: #19c88a;
+    box-shadow: 0 0 0 3px rgba(25, 200, 138, 0.12);
+}
+
+.convert-equals {
+    align-self: center;
+    padding-top: 20px;
+    color: #26d89c;
+    font-size: 1.65rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.convert-result strong {
+    display: block;
+    color: #46e1a9;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    line-height: 1.1;
+}
+
+.convert-rate-note,
+.convert-error {
+    margin: 12px 0 0;
+    color: #819188;
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.convert-error {
+    color: #ff9b9b;
+}
+
+.convert-tier-list,
+.convert-rate-list {
+    overflow: hidden;
+    margin-top: 17px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 13px;
+}
+
+.convert-tier-row,
+.convert-rate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    padding: 11px 15px;
+    background: #171d19;
+}
+
+.convert-tier-row + .convert-tier-row,
+.convert-rate-row + .convert-rate-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.convert-tier-points {
+    color: #c7d2ca;
+    font-size: 0.82rem;
+}
+
+.convert-tier-points span {
+    margin-right: 6px;
+    color: #d9b44b;
+}
+
+.convert-tier-row strong {
+    color: #1bd291;
+    font-size: 0.84rem;
+}
+
+.convert-rate-mode {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd7ce;
+    font-size: 0.84rem;
+}
+
+.convert-rate-dot {
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(14, 177, 119, 0.12);
+    color: #1bcd91;
+}
+
+.convert-rate-values {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.convert-rate-values strong {
+    color: #27d69a;
+    font-size: 0.82rem;
+}
+
+.convert-rate-values small {
+    color: #788b80;
+    font-size: 0.68rem;
+}
+
+.convert-streak-card {
+    border-color: rgba(23, 147, 190, 0.22);
+    background: linear-gradient(115deg, #101d25, #101b20);
+}
+
+.convert-streak-heading {
+    justify-content: flex-start;
+}
+
+.convert-streak-icon,
+.convert-freeze-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(30, 146, 199, 0.16);
+    color: #43baff;
+    font-size: 1.2rem;
+}
+
+.convert-streak-description {
+    margin: 15px 0;
+    color: #9caaa5;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.convert-streak-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 13px;
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.convert-freeze-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.convert-freeze-copy strong {
+    color: #e4eee8;
+    font-size: 0.82rem;
+}
+
+.convert-freeze-copy small {
+    color: #82938a;
+    font-size: 0.68rem;
+}
+
+.convert-buy-button {
+    min-height: 38px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #0ca878;
+    color: #fff;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.convert-buy-button:hover:not(:disabled) {
+    background: #0bc18a;
+    transform: translateY(-1px);
+}
+
+.convert-buy-button:disabled {
+    background: #35443c;
+    color: #a8b5ad;
+    cursor: not-allowed;
+}
+
+.convert-feedback {
+    min-height: 17px;
+    margin: 9px 0 0;
+    color: #40dba7;
+    font-size: 0.73rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 640px) {
+    .convert-page {
+        gap: 15px;
+    }
+
+    .convert-balance-card,
+    .convert-panel,
+    .convert-section,
+    .convert-streak-card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .convert-balance-metrics {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .convert-balance-metrics div {
+        font-size: 0.7rem;
+    }
+
+    .convert-panel-heading {
+        flex-direction: column;
+    }
+
+    .convert-currency-select,
+    .convert-currency-select select {
+        width: 100%;
+    }
+
+    .convert-calculator {
+        grid-template-columns: minmax(0, 1fr) 20px minmax(0, 0.85fr);
+        gap: 9px;
+        padding: 13px;
+    }
+
+    .convert-tier-row,
+    .convert-rate-row {
+        padding: 11px;
+    }
+
+    .convert-streak-product {
+        flex-wrap: wrap;
+    }
+
+    .convert-buy-button {
+        width: 100%;
+    }
+}

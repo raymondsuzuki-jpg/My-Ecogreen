@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications | EcoGreen{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/notifications.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="notifications-overlay" aria-label="Notifications">
+    <div class="notifications-panel" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
+        <header class="notifications-header">
+            <div>
+                <h1 id="notifications-title">Notifications</h1>
+                <p class="notifications-subtitle">You're all caught up!</p>
+            </div>
+
+            <a class="notifications-close" href="{{ url_for('home') }}" aria-label="Close notifications">
+                <span aria-hidden="true">×</span>
+            </a>
+        </header>
+
+        <div class="notifications-list" id="notifications-list">
+            {% for notification in notification_items %}
+            <article class="notification-card" data-notification-id="{{ notification.id }}">
+                <span class="notification-icon" aria-hidden="true">♧</span>
+
+                <div class="notification-copy">
+                    <h2>{{ notification.title }}</h2>
+                    <p>{{ notification.message }}</p>
+                    <time>{{ notification.time_label }}</time>
+                </div>
+
+                <button
+                    class="notification-delete"
+                    type="button"
+                    data-delete-notification
+                    aria-label="Delete notification"
+                    title="Delete notification"
+                >
+                    <span aria-hidden="true">♜</span>
+                </button>
+            </article>
+            {% else %}
+            <p class="notifications-empty" id="notifications-empty">
+                No notifications right now.
+            </p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/notifications.js') }}" defer></script>
+{% endblock %}

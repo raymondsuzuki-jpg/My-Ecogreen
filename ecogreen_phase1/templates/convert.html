@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Convert | EcoGreen{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/convert.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="convert-page">
+    <header class="convert-heading">
+        <div>
+            <p class="convert-eyebrow">ECOPOINTS VALUE</p>
+            <h1>Currency converter</h1>
+            <p class="convert-intro">See what your green actions are worth.</p>
+        </div>
+        <span class="convert-heading-icon" aria-hidden="true">◈</span>
+    </header>
+
+    <section class="convert-balance-card" aria-label="Available EcoPoints">
+        <div class="convert-balance-main">
+            <span class="convert-muted-label">Available EcoPoints</span>
+            <strong class="convert-balance-value"><span aria-hidden="true">◉</span> <span id="available-points">{{ available_points }}</span></strong>
+        </div>
+        <div class="convert-balance-metrics">
+            <div>
+                <span aria-hidden="true">≋</span>
+                <strong>{{ green_km }} km green</strong>
+            </div>
+            <div>
+                <span aria-hidden="true">♧</span>
+                <strong>{{ co2_saved }} kg CO₂ saved</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="convert-panel" aria-labelledby="live-converter-title">
+        <div class="convert-panel-heading">
+            <div>
+                <p class="convert-eyebrow">ECOPOINTS VALUE</p>
+                <h2 id="live-converter-title">Live converter</h2>
+            </div>
+            <label class="convert-currency-select" for="convert-currency">
+                <span class="sr-only">Currency</span>
+                <select id="convert-currency" disabled>
+                    <option value="KES">KSH · KES — Kenyan Shilling</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="convert-calculator">
+            <label class="convert-input-group" for="points-input">
+                <span>EcoPoints</span>
+                <input id="points-input" type="number" min="0" step="1" value="{{ available_points }}" inputmode="numeric">
+            </label>
+            <span class="convert-equals" aria-hidden="true">=</span>
+            <div class="convert-result" aria-live="polite">
+                <span id="currency-code">KES</span>
+                <strong id="currency-output">79.75</strong>
+            </div>
+        </div>
+        <p class="convert-rate-note">Demo estimate: 1 EcoPoint = KSh 1.45. This is a value preview, not a cash withdrawal.</p>
+        <p class="convert-error" id="convert-error" role="alert" hidden></p>
+    </section>
+
+    <section class="convert-section" aria-labelledby="cash-tiers-title">
+        <div class="convert-section-heading">
+            <div>
+                <p class="convert-eyebrow">REDEMPTION GUIDE</p>
+                <h2 id="cash-tiers-title">Points → Cash tiers</h2>
+            </div>
+        </div>
+        <div class="convert-tier-list">
+            {% for tier in cash_tiers %}
+            <div class="convert-tier-row">
+                <span class="convert-tier-points"><span aria-hidden="true">◉</span> {{ "{:,.0f}".format(tier.points) }} pts</span>
+                <strong>KSh {{ "{:,.2f}".format(tier.value) }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="convert-section" aria-labelledby="earning-rates-title">
+        <div class="convert-section-heading">
+            <div>
+                <p class="convert-eyebrow">EARN ECOPOINTS</p>
+                <h2 id="earning-rates-title">Earning rates per km</h2>
+            </div>
+        </div>
+        <div class="convert-rate-list">
+            {% for rate in earning_rates %}
+            <div class="convert-rate-row">
+                <span class="convert-rate-mode"><span class="convert-rate-dot" aria-hidden="true">♧</span>{{ rate.mode }}</span>
+                <span class="convert-rate-values">
+                    <strong>+{{ "%.1f"|format(rate.points) }} pts/km</strong>
+                    <small>KSh {{ "%.2f"|format(rate.points * exchange_rate) }}/km</small>
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="convert-streak-card" aria-labelledby="streak-shop-title">
+        <div class="convert-streak-heading">
+            <span class="convert-streak-icon" aria-hidden="true">♨</span>
+            <div>
+                <p class="convert-eyebrow">KEEP YOUR MOMENTUM</p>
+                <h2 id="streak-shop-title">Streak shop</h2>
+            </div>
+        </div>
+        <p class="convert-streak-description">Keep your streak alive on days you can't travel. Each freeze automatically protects one missed day.</p>
+        <div class="convert-streak-product">
+            <span class="convert-freeze-icon" aria-hidden="true">❄</span>
+            <div class="convert-freeze-copy">
+                <strong>Streak freeze</strong>
+                <small>Protect your streak for one missed day.</small>
+            </div>
+            <button class="convert-buy-button" id="buy-freeze" type="button" data-cost="20">
+                Buy · 20 pts
+            </button>
+        </div>
+        <p class="convert-feedback" id="streak-feedback" role="status" aria-live="polite"></p>
+    </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/convert.js') }}" defer></script>
+{% endblock %}

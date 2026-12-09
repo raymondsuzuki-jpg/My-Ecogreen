@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Leaderboard | EcoGreen{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/leaderboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="leaderboard-page">
+    <header class="leaderboard-heading">
+        <span class="leaderboard-heading-icon" aria-hidden="true">🏆</span>
+        <div>
+            <p class="eyebrow">RANKINGS</p>
+            <h1>Leaderboard</h1>
+        </div>
+    </header>
+
+    <section class="leaderboard-podium" aria-label="Top three EcoGreen members">
+        {% for member in podium_members %}
+        <article class="podium-card podium-card--{{ member.medal }}{% if member.is_current_user %} podium-card--current-user{% endif %}">
+            <span class="podium-medal" aria-hidden="true">{{ member.medal_icon }}</span>
+            <strong class="podium-name">{{ member.name }}</strong>
+            <span class="podium-points">{{ member.points }}</span>
+            <span class="podium-position">{{ member.position_label }}</span>
+        </article>
+        {% endfor %}
+    </section>
+
+    <section class="leaderboard-rest" aria-label="Other leaderboard positions">
+        <ol class="leaderboard-list" start="4">
+            {% for member in other_members %}
+            <li class="leaderboard-row{% if member.is_current_user %} leaderboard-row--current-user{% endif %}">
+                <span class="leaderboard-rank">{{ member.rank }}</span>
+                <span class="leaderboard-member-name">{{ member.name }}</span>
+                <span class="leaderboard-member-points">{{ member.points }}</span>
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+
+</section>
+{% endblock %}
