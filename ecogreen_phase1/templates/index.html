@@ -2,56 +2,355 @@
 
 {% block title %}Home | EcoGreen{% endblock %}
 
+{% block head %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
 {% block content %}
-
-<section class="welcome-row">
-    <div>
-        <p class="eyebrow">OVERVIEW</p>
-        <h1>Your impact starts here.</h1>
-        <p class="muted">The EcoGreen frontend foundation is running. We'll build the dashboard modules next.</p>
+<div class="dashboard-page">
+    <div class="dashboard-toolbar">
+        <div>
+            <p class="dashboard-eyebrow">YOUR ENVIRONMENTAL IMPACT</p>
+            <h1 class="dashboard-title">Your green journey</h1>
+        </div>
+        <button class="country-selector" type="button" data-demo-message="Country selection will be connected to your profile later.">
+            <span aria-hidden="true">🇰🇪</span>
+            <span>{{ country }}</span>
+            <span class="country-chevron" aria-hidden="true">⌄</span>
+        </button>
     </div>
-    <span class="country-chip"><span aria-hidden="true">🇰🇪</span> Kenya</span>
-</section>
 
-<section class="metric-grid" aria-label="Demo impact summary">
-    <article class="card points-card">
-        <div class="card-label"><span class="mini-icon gold">◉</span> Available EcoPoints</div>
-        <div class="metric-value">55 <span>pts</span></div>
-        <p class="card-footnote">Demonstration value from the reference screenshots</p>
-    </article>
-    <article class="card metric-card">
-        <div class="card-label"><span class="mini-icon green">⌁</span> Green distance</div>
-        <div class="metric-value">11.6 <span>km</span></div>
-        <p class="card-footnote">Demonstration value</p>
-    </article>
-    <article class="card metric-card">
-        <div class="card-label"><span class="mini-icon green">♧</span> CO₂ saved</div>
-        <div class="metric-value">1.7 <span>kg</span></div>
-        <p class="card-footnote">Demonstration value</p>
-    </article>
-</section>
+    <section class="ecopoints-card" aria-labelledby="points-heading">
+        <div class="ecopoints-card-top">
+            <div>
+                <p class="ecopoints-label" id="points-heading">Available EcoPoints</p>
+                <div class="ecopoints-value">
+                    <span class="points-symbol" aria-hidden="true">◉</span>
+                    <strong>{{ available_points }}</strong>
+                </div>
+            </div>
+            <span class="demo-label">DEMO DATA</span>
+        </div>
+        <div class="impact-summary-grid">
+            <div class="impact-summary-item">
+                <span class="summary-icon" aria-hidden="true">⌁</span>
+                <div>
+                    <strong>{{ green_distance }} km green</strong>
+                    <span>Green distance</span>
+                </div>
+            </div>
+            <div class="impact-summary-item">
+                <span class="summary-icon" aria-hidden="true">♧</span>
+                <div>
+                    <strong>{{ co2_saved }} kg CO₂ saved</strong>
+                    <span>Estimated carbon savings</span>
+                </div>
+            </div>
+        </div>
+        <details class="co2-explanation">
+            <summary>See how CO₂ provided is calculated</summary>
+            <p>EcoGreen will estimate avoided emissions from the distance and transport mode recorded for each journey. The calculation method and factors will be documented before live results are used.</p>
+        </details>
+    </section>
 
-<section class="card foundation-card">
-    <div class="foundation-icon" aria-hidden="true">✓</div>
-    <div>
-        <p class="eyebrow">PHASE 1 · PROJECT FOUNDATION</p>
-        <h2>EcoGreen is running locally.</h2>
-        <p class="muted">Flask is serving this page, the shared navigation is in place, and the layout switches between a desktop sidebar and a mobile bottom bar.</p>
+    <section class="dashboard-panel trend-panel" aria-labelledby="trend-heading">
+        <div class="panel-heading trend-heading-row">
+            <div>
+                <p class="dashboard-eyebrow">YOUR PROGRESS</p>
+                <h2 id="trend-heading">Impact trends</h2>
+            </div>
+            <span class="period-label">LAST 7 DAYS</span>
+        </div>
+        <div class="trend-controls" role="group" aria-label="Choose impact trend">
+            <button class="trend-tab active" type="button" data-series="points" aria-pressed="true">Points</button>
+            <button class="trend-tab" type="button" data-series="distance" aria-pressed="false">Distance</button>
+            <button class="trend-tab" type="button" data-series="co2" aria-pressed="false">CO₂</button>
+        </div>
+        <div class="chart-wrap">
+            <div class="chart-y-labels" aria-hidden="true">
+                <span>6</span>
+                <span>4</span>
+                <span>2</span>
+                <span>0</span>
+            </div>
+            <svg class="trend-chart" id="trend-chart" viewBox="0 0 600 190" role="img" aria-label="Demonstration impact trend chart for the last seven days">
+                <line class="chart-gridline" x1="34" y1="24" x2="580" y2="24"></line>
+                <line class="chart-gridline" x1="34" y1="68" x2="580" y2="68"></line>
+                <line class="chart-gridline" x1="34" y1="112" x2="580" y2="112"></line>
+                <line class="chart-gridline" x1="34" y1="156" x2="580" y2="156"></line>
+                <polyline class="trend-line" id="trend-line" points="34,156 125,156 216,156 307,156 398,156 489,156 580,156"></polyline>
+                <g id="trend-dots"></g>
+            </svg>
+        </div>
+        <div class="chart-x-labels" aria-hidden="true">
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+        </div>
+        <p class="trend-footnote" id="trend-summary">This week: <strong>0 pts</strong></p>
+    </section>
+
+    <section class="dashboard-panel local-context-panel" aria-labelledby="local-context-heading">
+        <div class="panel-heading">
+            <div>
+                <p class="dashboard-eyebrow">LOCAL CONTEXT</p>
+                <h2 id="local-context-heading">🇰🇪 Kenya — local context</h2>
+                <p class="panel-subtitle">Savannah warmth with deep forest greens.</p>
+            </div>
+            <span class="context-mark" aria-hidden="true">♧</span>
+        </div>
+        <div class="context-stat-grid">
+            {% for item in local_context %}
+            <article class="context-stat">
+                <strong>{{ item.value }}</strong>
+                <span>{{ item.label }}</span>
+                <small>{{ item.note }}</small>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="data-disclaimer">These context figures are reproduced as demonstration values from the original interface screenshot. They are not verified current national statistics.</p>
+    </section>
+
+    <div class="dashboard-two-column">
+        <section class="dashboard-panel challenge-panel" aria-labelledby="challenge-heading">
+            <div class="panel-heading">
+                <div>
+                    <p class="dashboard-eyebrow">TAKE ACTION</p>
+                    <h2 id="challenge-heading">Default challenges</h2>
+                </div>
+                <span class="section-count">{{ challenges|length }} challenges</span>
+            </div>
+            <div class="challenge-list">
+                {% for challenge in challenges %}
+                <article class="challenge-item">
+                    <div class="challenge-item-top">
+                        <h3>{{ challenge.title }}</h3>
+                        <span class="challenge-category">{{ challenge.category }}</span>
+                    </div>
+                    <p>{{ challenge.description }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="dashboard-panel mission-panel" aria-labelledby="mission-heading">
+            <div class="panel-heading">
+                <div>
+                    <p class="dashboard-eyebrow">YOUR WEEKLY GOALS</p>
+                    <h2 id="mission-heading">Weekly missions</h2>
+                </div>
+                <span class="streak-chip">🔥 1 day</span>
+            </div>
+            <div class="mission-list">
+                {% for mission in missions %}
+                <article class="mission-item">
+                    <div class="mission-item-top">
+                        <span class="mission-icon" aria-hidden="true">{{ mission.icon }}</span>
+                        <strong>{{ mission.title }}</strong>
+                        <span class="mission-progress-text">{{ mission.progress }}</span>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-label="{{ mission.title }} progress" aria-valuenow="{{ mission.percent }}" aria-valuemin="0" aria-valuemax="100">
+                        <span style="width: {{ mission.percent }}%"></span>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
     </div>
-</section>
 
-<section class="section-heading">
-    <div>
-        <p class="eyebrow">NEXT UP</p>
-        <h2>Dashboard modules</h2>
+    <section class="trip-section" aria-labelledby="trip-heading">
+        <div class="section-title-row">
+            <div>
+                <p class="dashboard-eyebrow">MOVE GREEN</p>
+                <h2 id="trip-heading">Start a trip</h2>
+            </div>
+            <span class="section-helper">Choose your travel mode</span>
+        </div>
+        <div class="trip-options">
+            <button class="trip-option" type="button" data-trip="Walking">
+                <span class="trip-option-icon walk-icon" aria-hidden="true">♧</span>
+                <strong>Walk</strong>
+                <small>Track a walk</small>
+            </button>
+            <button class="trip-option" type="button" data-trip="Cycling">
+                <span class="trip-option-icon cycle-icon" aria-hidden="true">🚲</span>
+                <strong>Cycle</strong>
+                <small>Track a cycle</small>
+            </button>
+            <button class="trip-option" type="button" data-trip="Public transport">
+                <span class="trip-option-icon transit-icon" aria-hidden="true">▤</span>
+                <strong>Transit</strong>
+                <small>Track public transport</small>
+            </button>
+        </div>
+    </section>
+
+    <section class="premium-banner" aria-labelledby="premium-heading">
+        <div class="premium-content">
+            <p class="premium-kicker">♛ ECOGREEN PLUS</p>
+            <h2 id="premium-heading">Go Premium</h2>
+            <ul>
+                <li>2× points on every trip</li>
+                <li>Exclusive premium rewards</li>
+                <li>Ad-free experience</li>
+            </ul>
+        </div>
+        <button class="premium-button" type="button" data-demo-message="Premium subscriptions are not connected in this frontend phase.">
+            ♛ &nbsp; Go Premium — 200 KES/mo
+        </button>
+    </section>
+
+    <section class="dashboard-panel map-panel" aria-labelledby="map-heading">
+        <div class="panel-heading map-panel-heading">
+            <div>
+                <p class="dashboard-eyebrow">DISCOVER NEAR YOU</p>
+                <h2 id="map-heading">Reward map nearby</h2>
+                <p class="panel-subtitle">Sample map view centred on Nairobi.</p>
+            </div>
+            <span class="map-badge">LIVE MAP</span>
+        </div>
+        <div id="impact-map" class="impact-map" aria-label="Interactive OpenStreetMap centred on Nairobi with demonstration reward markers"></div>
+        <p class="map-note">The markers are sample locations for layout testing, not verified partner locations. Enable location in a future version to find actual nearby partners.</p>
+    </section>
+
+    <section class="dashboard-panel partner-list-panel" aria-labelledby="nearby-partners-heading">
+        <div class="panel-heading">
+            <div>
+                <p class="dashboard-eyebrow">LOCAL PARTNERS</p>
+                <h2 id="nearby-partners-heading">Nearby offers</h2>
+            </div>
+            <span class="section-count">Example listings</span>
+        </div>
+        <div class="nearby-partner-list">
+            {% for partner in nearby_partners %}
+            <article class="nearby-partner-row">
+                <span class="partner-icon" aria-hidden="true">{{ partner.icon }}</span>
+                <div class="partner-copy">
+                    <strong>{{ partner.name }}</strong>
+                    <span>{{ partner.offer }}</span>
+                </div>
+                <span class="partner-cost">{{ partner.points }} pts</span>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="data-disclaimer">Partner names and offers are reproduced from the supplied EcoGreen screenshots for demonstration. Availability and terms have not been verified.</p>
+    </section>
+
+    <section class="dashboard-panel rewards-panel" aria-labelledby="rewards-heading">
+        <div class="panel-heading">
+            <div>
+                <p class="dashboard-eyebrow">USE YOUR IMPACT</p>
+                <h2 id="rewards-heading">Partner rewards</h2>
+            </div>
+            <span class="section-count">Demo catalogue</span>
+        </div>
+        <div class="reward-card-grid">
+            {% for reward in rewards %}
+            <article class="reward-card">
+                <span class="reward-icon" aria-hidden="true">{{ reward.icon }}</span>
+                <h3>{{ reward.name }}</h3>
+                <p>{{ reward.provider }}</p>
+                <button class="reward-cost" type="button" data-reward="{{ reward.name }}">{{ reward.points }} points</button>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="dashboard-panel transfer-panel" aria-labelledby="transfer-heading">
+        <div class="panel-heading">
+            <div>
+                <p class="dashboard-eyebrow">SEND ECOPOINTS</p>
+                <h2 id="transfer-heading">Transfer points</h2>
+            </div>
+            <span class="section-count">Demo form</span>
+        </div>
+        <form id="transfer-form" class="transfer-form" novalidate>
+            <label for="recipient-email">Recipient email</label>
+            <input id="recipient-email" name="recipient" type="email" placeholder="friend@example.com" required>
+
+            <div class="amount-label-row">
+                <label for="transfer-amount">Amount (EcoPoints)</label>
+                <span>Available: {{ available_points }} pts</span>
+            </div>
+            <input id="transfer-amount" name="amount" type="number" min="1" step="1" value="100" data-available="{{ available_points }}" required>
+            <p class="form-hint" id="transfer-hint">The example amount is higher than the available demo balance.</p>
+
+            <label for="transfer-note">Note (optional)</label>
+            <input id="transfer-note" name="note" type="text" maxlength="120" placeholder="Thanks for the ride!">
+
+            <button class="primary-action-button" id="transfer-submit" type="submit" disabled>➤ &nbsp; Transfer Points</button>
+            <p class="form-disclaimer">This form is a frontend demonstration. It will not send points or contact another user.</p>
+        </form>
+    </section>
+
+    <section class="sponsor-strip" aria-label="Sponsored message">
+        <span class="sponsor-icon" aria-hidden="true">✦</span>
+        <div>
+            <span class="sponsor-label">SPONSORED · DEMO</span>
+            <strong>Go electric with EcoDrive</strong>
+            <small>Save 15% on e-bike rentals</small>
+        </div>
+        <button type="button" data-demo-message="This sponsored placement is sample content from the reference design.">Learn more</button>
+    </section>
+
+    <div class="dashboard-two-column closing-grid">
+        <section class="dashboard-panel journeys-panel" aria-labelledby="journeys-heading">
+            <div class="panel-heading">
+                <div>
+                    <p class="dashboard-eyebrow">YOUR ACTIVITY</p>
+                    <h2 id="journeys-heading">Recent journeys</h2>
+                </div>
+                <span class="section-count">LAST 5</span>
+            </div>
+            <div class="journey-list">
+                {% for journey in recent_journeys %}
+                <article class="journey-row">
+                    <span class="journey-icon" aria-hidden="true">{{ journey.icon }}</span>
+                    <div class="journey-copy">
+                        <strong>{{ journey.mode }}</strong>
+                        <span>{{ journey.distance }} · {{ journey.duration }}</span>
+                    </div>
+                    <span class="journey-points">{{ journey.points }}</span>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="impact-share-card" aria-labelledby="share-impact-heading">
+            <div class="share-brand-row">
+                <span class="share-leaf" aria-hidden="true">♧</span>
+                <strong>ECOGREEN</strong>
+            </div>
+            <p class="share-kicker">{{ username }}'s green impact</p>
+            <h2 id="share-impact-heading">{{ available_points }} <span>EcoPoints</span></h2>
+            <div class="share-stats">
+                <div>
+                    <strong>{{ green_distance }} km</strong>
+                    <span>Green distance</span>
+                </div>
+                <div>
+                    <strong>{{ co2_saved }} kg</strong>
+                    <span>CO₂ saved</span>
+                </div>
+            </div>
+            <button class="share-impact-button" id="share-impact-button" type="button">↗ &nbsp; Share your impact</button>
+        </section>
     </div>
-    <span class="quiet-label">Frontend build queue</span>
-</section>
 
-<section class="module-grid">
-    <article class="card module-card"><span class="module-icon">▥</span><h3>Impact trends</h3><p class="muted">Charts for points, distance and CO₂ savings.</p><span class="module-status">Planned</span></article>
-    <article class="card module-card"><span class="module-icon">♧</span><h3>Challenges & missions</h3><p class="muted">Default challenges and weekly goals.</p><span class="module-status">Planned</span></article>
-    <article class="card module-card"><span class="module-icon">⌁</span><h3>Start a trip</h3><p class="muted">Walking, cycling and public transport.</p><span class="module-status">Planned</span></article>
-    <article class="card module-card"><span class="module-icon">⌖</span><h3>Nearby rewards map</h3><p class="muted">Interactive map using Leaflet and OpenStreetMap.</p><span class="module-status">Planned</span></article>
-</section>
+    <p class="dashboard-footer-note">EcoGreen frontend preview · Demonstration data only · No real points, rewards, or payments are processed.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
 {% endblock %}
