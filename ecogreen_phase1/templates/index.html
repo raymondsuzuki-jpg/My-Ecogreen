@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Home | EcoGreen{% endblock %}
+
+{% block content %}
+
+<section class="welcome-row">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Your impact starts here.</h1>
+        <p class="muted">The EcoGreen frontend foundation is running. We'll build the dashboard modules next.</p>
+    </div>
+    <span class="country-chip"><span aria-hidden="true">🇰🇪</span> Kenya</span>
+</section>
+
+<section class="metric-grid" aria-label="Demo impact summary">
+    <article class="card points-card">
+        <div class="card-label"><span class="mini-icon gold">◉</span> Available EcoPoints</div>
+        <div class="metric-value">55 <span>pts</span></div>
+        <p class="card-footnote">Demonstration value from the reference screenshots</p>
+    </article>
+    <article class="card metric-card">
+        <div class="card-label"><span class="mini-icon green">⌁</span> Green distance</div>
+        <div class="metric-value">11.6 <span>km</span></div>
+        <p class="card-footnote">Demonstration value</p>
+    </article>
+    <article class="card metric-card">
+        <div class="card-label"><span class="mini-icon green">♧</span> CO₂ saved</div>
+        <div class="metric-value">1.7 <span>kg</span></div>
+        <p class="card-footnote">Demonstration value</p>
+    </article>
+</section>
+
+<section class="card foundation-card">
+    <div class="foundation-icon" aria-hidden="true">✓</div>
+    <div>
+        <p class="eyebrow">PHASE 1 · PROJECT FOUNDATION</p>
+        <h2>EcoGreen is running locally.</h2>
+        <p class="muted">Flask is serving this page, the shared navigation is in place, and the layout switches between a desktop sidebar and a mobile bottom bar.</p>
+    </div>
+</section>
+
+<section class="section-heading">
+    <div>
+        <p class="eyebrow">NEXT UP</p>
+        <h2>Dashboard modules</h2>
+    </div>
+    <span class="quiet-label">Frontend build queue</span>
+</section>
+
+<section class="module-grid">
+    <article class="card module-card"><span class="module-icon">▥</span><h3>Impact trends</h3><p class="muted">Charts for points, distance and CO₂ savings.</p><span class="module-status">Planned</span></article>
+    <article class="card module-card"><span class="module-icon">♧</span><h3>Challenges & missions</h3><p class="muted">Default challenges and weekly goals.</p><span class="module-status">Planned</span></article>
+    <article class="card module-card"><span class="module-icon">⌁</span><h3>Start a trip</h3><p class="muted">Walking, cycling and public transport.</p><span class="module-status">Planned</span></article>
+    <article class="card module-card"><span class="module-icon">⌖</span><h3>Nearby rewards map</h3><p class="muted">Interactive map using Leaflet and OpenStreetMap.</p><span class="module-status">Planned</span></article>
+</section>
+{% endblock %}

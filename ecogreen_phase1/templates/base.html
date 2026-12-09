@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d0b">
+    <meta name="description" content="EcoGreen - make everyday actions count for the planet.">
+    <title>{% block title %}EcoGreen{% endblock %}</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span class="brand-copy">
+                    <h2><strong>ECOGREEN</strong></h2>
+                   
+                </span>
+            </a>
+
+            <p class="nav-caption">WORKSPACE</p>
+            <nav class="side-nav">
+                <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}">
+                    <span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span>
+                </a>
+                <a class="nav-link {% if active_page == 'community' %}active{% endif %}" href="{{ url_for('community') }}">
+                    <span class="nav-icon" aria-hidden="true">◎</span><span>Community</span>
+                </a>
+                <a class="nav-link {% if active_page == 'leaderboard' %}active{% endif %}" href="{{ url_for('leaderboard') }}">
+                    <span class="nav-icon" aria-hidden="true">♜</span><span>Ranks</span>
+                </a>
+                <a class="nav-link {% if active_page == 'convert' %}active{% endif %}" href="{{ url_for('convert') }}">
+                    <span class="nav-icon" aria-hidden="true">◈</span><span>Convert</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a class="nav-link {% if active_page == 'notifications' %}active{% endif %}" href="{{ url_for('notifications') }}">
+                    <span class="nav-icon" aria-hidden="true">♢</span><span>Notifications</span>
+                </a>
+                <a class="nav-link {% if active_page == 'settings' %}active{% endif %}" href="{{ url_for('settings') }}">
+                    <span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span>
+                </a>
+                <div class="sidebar-note">
+                    <span class="status-dot"></span>
+                    <span>EcoGreen</span>
+                    <span> &copy Nzuki @2026</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="mobile-brand">
+                    <span class="brand-mark" aria-hidden="true">✦</span>
+                    <strong>ECOGREEN</strong>
+                </div>
+                <div class="topbar-greeting">
+                    <span class="eyebrow">YOUR GREEN JOURNEY</span>
+                    <strong>Welcome to EcoGreen</strong>
+                </div>
+                <div class="topbar-actions">
+                    <a class="icon-button" href="{{ url_for('notifications') }}" aria-label="Notifications">♢</a>
+                    <a class="icon-button" href="{{ url_for('settings') }}" aria-label="Settings">⚙</a>
+                </div>
+            </header>
+
+            <section class="page-content">
+                {% block content %}{% endblock %}
+            </section>
+        </main>
+
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a class="mobile-nav-link {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}">
+                <span aria-hidden="true">⌂</span><small>Home</small>
+            </a>
+            <a class="mobile-nav-link {% if active_page == 'community' %}active{% endif %}" href="{{ url_for('community') }}">
+                <span aria-hidden="true">◎</span><small>Community</small>
+            </a>
+            <a class="mobile-nav-link {% if active_page == 'leaderboard' %}active{% endif %}" href="{{ url_for('leaderboard') }}">
+                <span aria-hidden="true">♜</span><small>Ranks</small>
+            </a>
+            <a class="mobile-nav-link {% if active_page == 'convert' %}active{% endif %}" href="{{ url_for('convert') }}">
+                <span aria-hidden="true">◈</span><small>Convert</small>
+            </a>
+        </nav>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
