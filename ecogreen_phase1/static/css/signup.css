@@ -92,28 +92,29 @@ form input {
     
     font :inherit;
     justify-content: center;
-    color:var(--input-color);
+    color:rgb(27, 88, 242);
     height : 30px;
     border: 2px solid var(--input-color);
     border-radius: 15px;
     padding : 5px;
     font-size:1.2rem;
     border:2px;
-    transition: all 0.5s ease-in;
+
 
 }
 
 form input:hover {
     border: 2px solid var(--accent-color);
+        transition: all 0.5s ease-in;
 }
 form input:focus {
     outline: none;
-    border: 2px solid var(--text-color);
+    border: 3px solid var(--text-color);
 }
 div:has(input:focus) > label{
     border: 2px solid var(--text-color);
     border-radius: 15px;
-    background-color: var(--accent-color);
+    background-color: var(--base-color);
 }
 
 button {
