@@ -14,7 +14,7 @@ username ="Raymond"
 def home():
      
     dashboard_data = {
-        "username": "Raymond",
+        "username": username,
         "country": "Kenya",
         "available_points": 55,
         "green_distance": 11.6,
@@ -120,7 +120,7 @@ def community():
         return render_template(
             "community.html",
             active_page="community",
-            username="raymondkioko2010",
+            username= username,
             community_posts=community_posts,
         )
 
@@ -128,7 +128,7 @@ def community():
 def leaderboard():
     podium_members = [
         {
-            "name": "raymondkioko2010",
+            "name": username,
             "points": 9,
             "rank": 2,
             "position_label": "2nd",
@@ -169,7 +169,7 @@ def leaderboard():
     return render_template(
         "leaderboard.html",
         active_page="leaderboard",
-        username="raymondkioko2010",
+        username= username,
         podium_members=podium_members,
         other_members=other_members,
     )
@@ -200,13 +200,6 @@ def convert():
         cash_tiers=cash_tiers,
         earning_rates=earning_rates,
     )
-
-
-# IMPORTANT:
-# If app.py already contains a function named convert(), do not leave two functions
-# registered on /convert. Replace the old route's body or remove the old route first.
-# Values above are screenshot-matching demo data. We will replace them with database
-# values and real transaction validation during the backend phase.
 
 
 @app.route("/notifications")
@@ -266,11 +259,11 @@ def notifications():
 @app.route("/settings")
 def settings():
     return render_template(
-        "placeholder.html",
-        active_page="settings",
-        page_title="Settings",
-        page_description="Manage your EcoGreen preferences and account options.",
+        'settings.html',
+        active_page='settings',
+        user_email='demo@ecogreen.local'
     )
+
 
 
 

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Settings | EcoGreen{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="settings-page">
+    <header class="settings-heading">
+        <div>
+            <p class="settings-eyebrow">PREFERENCES</p>
+            <h1>Settings</h1>
+            <p class="settings-subtitle">Manage your account and preferences</p>
+        </div>
+    </header>
+
+    <section class="settings-panel settings-account-summary" aria-labelledby="signed-in-heading">
+        <div>
+            <h2 id="signed-in-heading">Signed in as</h2>
+            <p>{{ user_email|default('demo@ecogreen.local') }}</p>
+        </div>
+        <span class="settings-account-status">Demo account</span>
+    </section>
+
+    <section class="settings-panel" aria-labelledby="appearance-heading">
+        <div class="settings-section-heading">
+            <h2 id="appearance-heading">Appearance</h2>
+            <p>Choose how EcoGreen looks on this device.</p>
+        </div>
+        <div class="settings-appearance-options" role="group" aria-label="Appearance preference">
+            <button class="settings-appearance-option" type="button" data-appearance="light" aria-pressed="false">
+                <span aria-hidden="true">☼</span>
+                <span>Light</span>
+            </button>
+            <button class="settings-appearance-option" type="button" data-appearance="dark" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+                <span>Dark</span>
+            </button>
+            <button class="settings-appearance-option" type="button" data-appearance="system" aria-pressed="true">
+                <span aria-hidden="true">▣</span>
+                <span>System</span>
+            </button>
+        </div>
+        <p class="settings-help-text" id="appearance-status" aria-live="polite">System appearance selected.</p>
+    </section>
+
+    <section class="settings-panel settings-toggle-panel" aria-labelledby="tracking-heading">
+        <div class="settings-section-heading">
+            <h2 id="tracking-heading">Auto-tracking</h2>
+            <p>Track trips in the background</p>
+            <p class="settings-description">When enabled, the app can use GPS to detect movement and record green journeys automatically, even when you are not on the home screen.</p>
+        </div>
+        <label class="settings-switch" for="auto-tracking-toggle">
+            <input id="auto-tracking-toggle" type="checkbox">
+            <span class="settings-switch-track" aria-hidden="true"></span>
+            <span class="settings-visually-hidden">Enable background trip auto-tracking</span>
+        </label>
+        <p class="settings-help-text settings-full-width" id="tracking-status" aria-live="polite">Auto-tracking is off.</p>
+    </section>
+
+    <section class="settings-panel" aria-labelledby="feedback-heading">
+        <div class="settings-section-heading">
+            <h2 id="feedback-heading">Rate &amp; Feedback</h2>
+            <p>Tell us what you think about EcoGreen.</p>
+        </div>
+        <form id="settings-feedback-form" class="settings-feedback-form">
+            <fieldset class="settings-rating-fieldset">
+                <legend class="settings-visually-hidden">Rate EcoGreen from one to five stars</legend>
+                <div class="settings-stars" role="group" aria-label="Rating from one to five stars">
+                    {% for rating in range(1, 6) %}
+                    <button class="settings-star" type="button" data-rating="{{ rating }}" aria-label="{{ rating }} star{% if rating != 1 %}s{% endif %}" aria-pressed="false">☆</button>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <label class="settings-visually-hidden" for="feedback-message">Your feedback</label>
+            <textarea id="feedback-message" name="feedback" rows="3" maxlength="1000" placeholder="Tell us what you think about ECOGREEN..."></textarea>
+            <label class="settings-public-feedback" for="feedback-public">
+                <input id="feedback-public" name="public_feedback" type="checkbox">
+                <span>Make my feedback public</span>
+            </label>
+            <button class="settings-primary-button" type="submit">➤ &nbsp; Send Feedback</button>
+            <p class="settings-help-text" id="feedback-status" aria-live="polite">Feedback is currently stored only in this page session.</p>
+        </form>
+    </section>
+
+    <section class="settings-panel" aria-labelledby="account-heading">
+        <div class="settings-section-heading">
+            <h2 id="account-heading">Account</h2>
+        </div>
+        <div class="settings-action-list">
+            <button class="settings-action-row" type="button" data-settings-action="Partner dashboard"><span>▦</span>Partner dashboard<span class="settings-action-arrow">›</span></button>
+            <button class="settings-action-row settings-action-row--green" type="button" data-settings-action="Account details"><span>♙</span>Account details<span class="settings-action-arrow">›</span></button>
+            <button class="settings-action-row settings-action-row--green" type="button" data-settings-action="Feature tour"><span>◎</span>Take the feature tour<span class="settings-action-arrow">›</span></button>
+            <button class="settings-action-row settings-action-row--danger" type="button" data-settings-action="Logout"><span>⇥</span>Logout<span class="settings-action-arrow">›</span></button>
+        </div>
+    </section>
+
+    <section class="settings-panel" aria-labelledby="legal-heading">
+        <div class="settings-section-heading">
+            <h2 id="legal-heading">Legal &amp; Support</h2>
+        </div>
+        <div class="settings-action-list">
+            <button class="settings-action-row" type="button" data-settings-action="Terms of Service"><span>▤</span>Terms of Service<span class="settings-action-arrow">›</span></button>
+            <button class="settings-action-row" type="button" data-settings-action="Privacy Policy"><span>⛨</span>Privacy Policy<span class="settings-action-arrow">›</span></button>
+            <button class="settings-action-row" type="button" data-settings-action="Contact & Support"><span>◎</span>Contact &amp; Support<span class="settings-action-arrow">›</span></button>
+        </div>
+    </section>
+
+    <section class="settings-delete-panel" aria-labelledby="delete-account-heading">
+        <div>
+            <h2 id="delete-account-heading">⚠ &nbsp; Delete Account</h2>
+            <p>Permanently removes your account, all trip history, earned EcoPoints, and reward redemptions. This action cannot be undone.</p>
+        </div>
+        <button class="settings-delete-button" type="button" id="delete-account-button">▤ &nbsp; Delete Account</button>
+        <p class="settings-help-text" id="delete-account-status" aria-live="polite"></p>
+    </section>
+</section>
+
+<div class="settings-toast" id="settings-toast" role="status" aria-live="polite"></div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/settings.js') }}" defer></script>
+{% endblock %}
