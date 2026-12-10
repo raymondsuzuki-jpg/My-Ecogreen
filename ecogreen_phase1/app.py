@@ -264,6 +264,14 @@ def settings():
         user_email='demo@ecogreen.local'
     )
 
+@app.route("/signup")
+def signup():
+    return render_template ('signup.html')
+
+@app.route ("/login")
+def login ():
+    return render_template ('login.html')
+    
 
 
 

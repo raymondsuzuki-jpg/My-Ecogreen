@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090d0b">
     <meta name="description" content="EcoGreen - make everyday actions count for the planet.">
+    
     <title>{% block title %}EcoGreen{% endblock %}</title>
-    <link rel="stylesheet" href="static/css/style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
        {% block head %}{% endblock %}
 </head>
 <body>
@@ -89,7 +91,7 @@
 
     <div class="toast-message" id="toast-message" role="status" aria-live="polite"></div>
 
-    <script src="static/js/main.js"></script>
+    <script src="static/js/main.js" defer ></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

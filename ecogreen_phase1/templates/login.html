@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+</head>
+<body>
+    
+    <div class="wrapper">
+        <h1>Login</h1>
+        <form action="">
+        
+            <!--Email-->
+            
+            <div>
+                <label for="email-input"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="30px" width="30px" fill="#45ff31"><path d="M4,20q-0.82,0-1.41-0.59T2,18V6Q2,5.18 2.59,4.59T4,4H20q0.83,0 1.41,0.59Q22,5.18 22,6V18q0,0.82-0.59,1.41T20,20H4Zm8-7l8-5V6l-8,5L4,6V8l8,5Z"/></svg></label>
+                <input required type="email" name="email" id="email-input" placeholder ="Email">
+            </div>
+
+            <!--Password-->
+            <div>
+                <label for="password-input"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="30px" width="30px" fill="#45ff31"><path d="M2,19V17H22v2H2Zm1.15-6.05L1.85,12.2L2.7,10.7H1V9.2H2.7L1.85,7.75L3.15,7L4,8.45L4.85,7l1.3,0.75L5.3,9.2H7v1.5H5.3l0.85,1.5l-1.3,0.75L4,11.45l-0.85,1.5Zm8,0L9.85,12.2l0.85-1.5H9V9.2h1.7L9.85,7.75L11.15,7L12,8.45L12.85,7l1.3,0.75L13.3,9.2H15v1.5H13.3l0.85,1.5l-1.3,0.75L12,11.45l-0.85,1.5Zm8,0l-1.3-0.75l0.85-1.5H17V9.2h1.7L17.85,7.75L19.15,7L20,8.45L20.85,7l1.3,0.75L21.3,9.2H23v1.5H21.3l0.85,1.5l-1.3,0.75L20,11.45l-0.85,1.5Z"/></svg></label>
+                <input required type="password" name="password" id="password-input" placeholder ="Password">
+            </div>  
+
+            <button type = "submit">Login</button>
+        </form> 
+        <p>New member? <a href="{{url_for ('signup')}}">Sign Up</a></p>
+</body>
+</html>
