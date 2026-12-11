@@ -48,6 +48,68 @@ class EcoGreenAuthCommunityTests(unittest.TestCase):
         self.assertIn(b"Test Green Member", response.data)
         return response
 
+    def test_blank_signup_fields_are_marked(self):
+        self.client.get("/signup")
+        response = self.client.post(
+            "/signup",
+            data={
+                "csrf_token": self.csrf_token(),
+                "firstname": "",
+                "email": "",
+                "password": "",
+                "repeat-password": "",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data.count(b'aria-invalid="true"'), 4)
+        self.assertIn(b"Full Name must be filled.", response.data)
+        self.assertIn(b"Email must be filled.", response.data)
+        self.assertIn(b"Enter a valid password.", response.data)
+        self.assertIn(b"This field must be filled.", response.data)
+
+    def test_signup_validation_marks_fields_and_preserves_non_secret_values(self):
+        self.client.get("/signup")
+        response = self.client.post(
+            "/signup",
+            data={
+                "csrf_token": self.csrf_token(),
+                "firstname": "Test Green Member",
+                "email": "green.member@example.test",
+                "password": "correct-horse-42",
+                "repeat-password": "different-horse-42",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'value="Test Green Member"', response.data)
+        self.assertIn(b'value="green.member@example.test"', response.data)
+        self.assertEqual(response.data.count(b'aria-invalid="true"'), 2)
+        self.assertIn(b"Passwords do not match.", response.data)
+        self.assertNotIn(b'value="correct-horse-42"', response.data)
+
+    def test_login_mismatch_marks_email_and_password_and_preserves_email(self):
+        self.create_account()
+        self.client.post(
+            "/logout",
+            data={"csrf_token": self.csrf_token()},
+        )
+        self.client.get("/login")
+        response = self.client.post(
+            "/login",
+            data={
+                "csrf_token": self.csrf_token(),
+                "email": "green.member@example.test",
+                "password": "incorrect-horse-42",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'value="green.member@example.test"', response.data)
+        self.assertIn(b"Email and password do not match.", response.data)
+        self.assertEqual(response.data.count(b'aria-invalid="true"'), 2)
+        self.assertNotIn(b'value="incorrect-horse-42"', response.data)
+
     def test_signup_login_logout_and_protected_pages(self):
         self.create_account()
 

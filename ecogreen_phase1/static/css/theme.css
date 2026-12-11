@@ -1,0 +1,595 @@
+:root[data-ecogreen-appearance="light"] {
+    color-scheme: light;
+    --bg: #FAF9F6;
+    --panel: #F2EDE4;
+    --panel-raised: #FAF9F6;
+    --panel-border: #D8D2C7;
+    --text: #292724;
+    --muted: #6B6861;
+    --green: #3E6249;
+    --green-bright: #3E6249;
+    --gold: #8A641D;
+    --theme-blue: #7FA6C9;
+    --soft-green: #E5ECE6;
+    --soft-blue: #E8F0F7;
+}
+
+:root[data-ecogreen-appearance="dark"] {
+    color-scheme: dark;
+}
+
+html body * {
+    transition:
+        background-color 240ms ease,
+        color 240ms ease,
+        border-color 240ms ease,
+        box-shadow 240ms ease,
+        fill 240ms ease,
+        stroke 240ms ease;
+}
+
+html[data-ecogreen-appearance="light"] body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .dashboard-page {
+    --dashboard-panel: var(--panel);
+    --dashboard-panel-raised: var(--panel-raised);
+    --dashboard-border: var(--panel-border);
+    --dashboard-green: var(--green);
+    --dashboard-green-bright: var(--green-bright);
+    --dashboard-muted: var(--muted);
+    --dashboard-gold: var(--gold);
+}
+
+html[data-ecogreen-appearance="light"] .sidebar,
+html[data-ecogreen-appearance="light"] .mobile-nav {
+    background: var(--panel);
+    border-color: var(--panel-border);
+}
+
+html[data-ecogreen-appearance="light"] .topbar {
+    background: rgba(250, 249, 246, 0.94);
+    border-color: var(--panel-border);
+}
+
+html[data-ecogreen-appearance="light"] .nav-caption,
+html[data-ecogreen-appearance="light"] .sidebar-note,
+html[data-ecogreen-appearance="light"] .mobile-nav-link,
+html[data-ecogreen-appearance="light"] .nav-link {
+    color: var(--muted);
+}
+
+html[data-ecogreen-appearance="light"] .nav-caption,
+html[data-ecogreen-appearance="light"] .nav-icon,
+html[data-ecogreen-appearance="light"] .eyebrow,
+html[data-ecogreen-appearance="light"] .nav-link.active,
+html[data-ecogreen-appearance="light"] .mobile-nav-link.active {
+    color: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] .nav-link:hover,
+html[data-ecogreen-appearance="light"] .mobile-nav-link:hover {
+    background: #E8E2D8;
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .nav-link.active,
+html[data-ecogreen-appearance="light"] .mobile-nav-link.active {
+    background: var(--soft-green);
+    border-color: #C6D3C8;
+}
+
+html[data-ecogreen-appearance="light"] .brand-copy h2,
+html[data-ecogreen-appearance="light"] .topbar-greeting strong {
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .icon-button,
+html[data-ecogreen-appearance="light"] .country-chip,
+html[data-ecogreen-appearance="light"] .country-selector,
+html[data-ecogreen-appearance="light"] .card,
+html[data-ecogreen-appearance="light"] .dashboard-panel,
+html[data-ecogreen-appearance="light"] .settings-panel,
+html[data-ecogreen-appearance="light"] .settings-delete-panel,
+html[data-ecogreen-appearance="light"] .community-post,
+html[data-ecogreen-appearance="light"] .leaderboard-rest,
+html[data-ecogreen-appearance="light"] .podium-card,
+html[data-ecogreen-appearance="light"] .convert-panel,
+html[data-ecogreen-appearance="light"] .convert-section,
+html[data-ecogreen-appearance="light"] .convert-streak-card {
+    background: var(--panel);
+    border-color: var(--panel-border);
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .card,
+html[data-ecogreen-appearance="light"] .dashboard-panel,
+html[data-ecogreen-appearance="light"] .settings-panel,
+html[data-ecogreen-appearance="light"] .settings-delete-panel,
+html[data-ecogreen-appearance="light"] .community-post,
+html[data-ecogreen-appearance="light"] .leaderboard-rest,
+html[data-ecogreen-appearance="light"] .podium-card,
+html[data-ecogreen-appearance="light"] .convert-panel,
+html[data-ecogreen-appearance="light"] .convert-section,
+html[data-ecogreen-appearance="light"] .convert-streak-card {
+    box-shadow: 0 8px 24px rgba(41, 39, 36, 0.06);
+}
+
+html[data-ecogreen-appearance="light"] .icon-button,
+html[data-ecogreen-appearance="light"] .country-chip,
+html[data-ecogreen-appearance="light"] .settings-appearance-option,
+html[data-ecogreen-appearance="light"] .settings-action-row,
+html[data-ecogreen-appearance="light"] .reward-cost,
+html[data-ecogreen-appearance="light"] .trend-tab,
+html[data-ecogreen-appearance="light"] .leaderboard-rank,
+html[data-ecogreen-appearance="light"] .convert-tier-row,
+html[data-ecogreen-appearance="light"] .convert-rate-row {
+    background: var(--panel-raised);
+    border-color: var(--panel-border);
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .country-selector {
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] :is(
+    .settings-page,
+    .community-page,
+    .dashboard-page,
+    .convert-page,
+    .leaderboard-page
+) {
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] :is(
+    .settings-heading h1,
+    .settings-account-summary h2,
+    .settings-section-heading h2,
+    .settings-delete-panel h2,
+    .community-heading h1,
+    .convert-heading h1,
+    .convert-panel h2,
+    .convert-section h2,
+    .convert-streak-card h2,
+    .leaderboard-heading h1,
+    .panel-heading h2,
+    .section-title-row h2,
+    .context-stat span,
+    .challenge-item h3,
+    .mission-item-top strong,
+    .trip-option,
+    .partner-copy strong,
+    .reward-card h3,
+    .journey-copy strong,
+    .podium-name,
+    .leaderboard-member-name,
+    .post-author strong,
+    .community-comment strong,
+    .notification-copy h2,
+    .notifications-header h1
+) {
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] :is(
+    .settings-subtitle,
+    .settings-account-summary p,
+    .settings-section-heading > p,
+    .settings-section-heading .settings-description,
+    .settings-help-text,
+    .community-form-status,
+    .photo-file-name,
+    .post-author small,
+    .post-message,
+    .community-comment p,
+    .community-comment small,
+    .convert-intro,
+    .convert-muted-label,
+    .convert-rate-note,
+    .convert-error,
+    .convert-streak-description,
+    .convert-freeze-copy small,
+    .dashboard-page .period-label,
+    .dashboard-page .section-count,
+    .impact-summary-item span:last-child,
+    .co2-explanation,
+    .co2-explanation p,
+    .chart-y-labels,
+    .chart-x-labels,
+    .trend-footnote,
+    .context-stat small,
+    .challenge-item p,
+    .mission-progress-text,
+    .section-helper,
+    .trip-option small,
+    .map-note,
+    .partner-copy span,
+    .reward-card p,
+    .journey-copy span,
+    .dashboard-footer-note,
+    .podium-position,
+    .leaderboard-demo-note,
+    .notifications-subtitle,
+    .notification-copy p,
+    .notification-copy time,
+    .notifications-empty
+) {
+    color: var(--muted);
+}
+
+html[data-ecogreen-appearance="light"] .settings-eyebrow,
+html[data-ecogreen-appearance="light"] .convert-eyebrow,
+html[data-ecogreen-appearance="light"] .leaderboard-heading .eyebrow,
+html[data-ecogreen-appearance="light"] .dashboard-eyebrow,
+html[data-ecogreen-appearance="light"] .community-heading .eyebrow {
+    color: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] .settings-account-status,
+html[data-ecogreen-appearance="light"] .settings-appearance-option:hover,
+html[data-ecogreen-appearance="light"] .settings-appearance-option[aria-pressed="true"],
+html[data-ecogreen-appearance="light"] .settings-action-row--green,
+html[data-ecogreen-appearance="light"] .community-heading-icon,
+html[data-ecogreen-appearance="light"] .convert-heading-icon,
+html[data-ecogreen-appearance="light"] .summary-icon,
+html[data-ecogreen-appearance="light"] .context-mark,
+html[data-ecogreen-appearance="light"] .trip-option-icon,
+html[data-ecogreen-appearance="light"] .map-badge,
+html[data-ecogreen-appearance="light"] .journey-icon {
+    background: var(--soft-green);
+    color: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] .settings-appearance-option[aria-pressed="true"] {
+    border-color: var(--theme-blue);
+    background: var(--soft-blue);
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .settings-appearance-option:hover {
+    border-color: var(--theme-blue);
+}
+
+html[data-ecogreen-appearance="light"] .settings-appearance-option[aria-pressed="true"]:hover {
+    background: var(--soft-blue);
+}
+
+html[data-ecogreen-appearance="light"] .settings-appearance-option,
+html[data-ecogreen-appearance="light"] .settings-action-row--green {
+    color: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] .settings-primary-button,
+html[data-ecogreen-appearance="light"] .post-action-button,
+html[data-ecogreen-appearance="light"] .comment-form button,
+html[data-ecogreen-appearance="light"] .convert-buy-button,
+html[data-ecogreen-appearance="light"] .sponsor-strip button,
+html[data-ecogreen-appearance="light"] .primary-action-button {
+    background: var(--green);
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] .settings-primary-button:hover,
+html[data-ecogreen-appearance="light"] .post-action-button:hover,
+html[data-ecogreen-appearance="light"] .comment-form button:hover,
+html[data-ecogreen-appearance="light"] .convert-buy-button:hover:not(:disabled),
+html[data-ecogreen-appearance="light"] .sponsor-strip button:hover,
+html[data-ecogreen-appearance="light"] .primary-action-button:hover:not(:disabled) {
+    background: #33543D;
+}
+
+html[data-ecogreen-appearance="light"] .settings-feedback-form textarea,
+html[data-ecogreen-appearance="light"] #post-message,
+html[data-ecogreen-appearance="light"] #post-category,
+html[data-ecogreen-appearance="light"] .comment-form input,
+html[data-ecogreen-appearance="light"] .convert-currency-select select,
+html[data-ecogreen-appearance="light"] .convert-input-group input,
+html[data-ecogreen-appearance="light"] .transfer-form input {
+    background: var(--panel-raised);
+    border-color: var(--panel-border);
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .settings-feedback-form textarea::placeholder,
+html[data-ecogreen-appearance="light"] #post-message::placeholder,
+html[data-ecogreen-appearance="light"] .comment-form input::placeholder,
+html[data-ecogreen-appearance="light"] .transfer-form input::placeholder {
+    color: var(--muted);
+}
+
+html[data-ecogreen-appearance="light"] :is(
+    .settings-feedback-form textarea,
+    #post-message,
+    #post-category,
+    .comment-form input,
+    .convert-currency-select select,
+    .convert-input-group input,
+    .transfer-form input
+):focus {
+    border-color: var(--theme-blue);
+    outline-color: var(--theme-blue);
+}
+
+html[data-ecogreen-appearance="light"] .settings-switch-track,
+html[data-ecogreen-appearance="light"] .trend-tab,
+html[data-ecogreen-appearance="light"] .progress-track,
+html[data-ecogreen-appearance="light"] .leaderboard-rank {
+    background: #E8E2D8;
+    border-color: var(--panel-border);
+    color: var(--muted);
+}
+
+html[data-ecogreen-appearance="light"] .settings-switch input:checked + .settings-switch-track,
+html[data-ecogreen-appearance="light"] .trend-tab.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] .settings-switch-track::after {
+    background: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] .trend-tab:hover {
+    color: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] .trend-tab.active:hover {
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] .community-post,
+html[data-ecogreen-appearance="light"] .community-comment,
+html[data-ecogreen-appearance="light"] .context-stat,
+html[data-ecogreen-appearance="light"] .challenge-item,
+html[data-ecogreen-appearance="light"] .nearby-partner-row,
+html[data-ecogreen-appearance="light"] .reward-card,
+html[data-ecogreen-appearance="light"] .journey-row,
+html[data-ecogreen-appearance="light"] .convert-tier-row,
+html[data-ecogreen-appearance="light"] .convert-rate-row,
+html[data-ecogreen-appearance="light"] .notification-card,
+html[data-ecogreen-appearance="light"] .podium-card--first,
+html[data-ecogreen-appearance="light"] .podium-card--second,
+html[data-ecogreen-appearance="light"] .podium-card--third {
+    background: var(--panel-raised);
+    border-color: var(--panel-border);
+}
+
+html[data-ecogreen-appearance="light"] .ecopoints-card,
+html[data-ecogreen-appearance="light"] .convert-balance-card,
+html[data-ecogreen-appearance="light"] .impact-share-card {
+    background: linear-gradient(120deg, #3E6249, #55745D);
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] :is(
+    .ecopoints-card,
+    .convert-balance-card,
+    .impact-share-card
+) :is(h1, h2, strong, p, span, small, li) {
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] .demo-label,
+html[data-ecogreen-appearance="light"] .streak-chip,
+html[data-ecogreen-appearance="light"] .reward-icon {
+    background: #F2EDE4;
+    color: #76591D;
+}
+
+html[data-ecogreen-appearance="light"] .premium-banner {
+    color: #292724;
+}
+
+html[data-ecogreen-appearance="light"] .premium-kicker,
+html[data-ecogreen-appearance="light"] .premium-content ul {
+    color: #292724;
+}
+
+html[data-ecogreen-appearance="light"] .premium-button {
+    background: #FAF9F6;
+    color: #292724;
+}
+
+html[data-ecogreen-appearance="light"] .premium-button:hover {
+    background: #F2EDE4;
+}
+
+html[data-ecogreen-appearance="light"] .sponsor-strip {
+    background: linear-gradient(110deg, #E8E1EC, #E5ECE6);
+    border-color: var(--panel-border);
+}
+
+html[data-ecogreen-appearance="light"] .sponsor-strip strong {
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .sponsor-strip small,
+html[data-ecogreen-appearance="light"] .sponsor-label {
+    color: var(--muted);
+}
+
+html[data-ecogreen-appearance="light"] .sponsor-icon {
+    background: #E8E1EC;
+    color: #684E78;
+}
+
+html[data-ecogreen-appearance="light"] .category-tree-planting {
+    background: #E5ECE6;
+    border-color: #C6D3C8;
+    color: #3E6249;
+}
+
+html[data-ecogreen-appearance="light"] .category-energy-saving {
+    background: #F5ECD8;
+    border-color: #E3D2A8;
+    color: #76591D;
+}
+
+html[data-ecogreen-appearance="light"] .category-waste-reduction {
+    background: #E5F0F2;
+    border-color: #B9D7DC;
+    color: #285D68;
+}
+
+html[data-ecogreen-appearance="light"] .category-water-conservation {
+    background: var(--soft-blue);
+    border-color: #C7D8E8;
+    color: #365F84;
+}
+
+html[data-ecogreen-appearance="light"] .convert-calculator,
+html[data-ecogreen-appearance="light"] .convert-streak-product,
+html[data-ecogreen-appearance="light"] .podium-medal {
+    background: var(--soft-blue);
+    border-color: #C7D8E8;
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .convert-balance-value,
+html[data-ecogreen-appearance="light"] .convert-balance-metrics div,
+html[data-ecogreen-appearance="light"] .convert-balance-value span:first-child {
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] .convert-balance-metrics span,
+html[data-ecogreen-appearance="light"] .convert-equals,
+html[data-ecogreen-appearance="light"] .convert-result strong,
+html[data-ecogreen-appearance="light"] .convert-tier-row strong,
+html[data-ecogreen-appearance="light"] .convert-rate-values strong,
+html[data-ecogreen-appearance="light"] .convert-feedback,
+html[data-ecogreen-appearance="light"] .journey-points,
+html[data-ecogreen-appearance="light"] .partner-cost {
+    color: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] .convert-error {
+    color: #B42318;
+}
+
+html[data-ecogreen-appearance="light"] .convert-streak-icon,
+html[data-ecogreen-appearance="light"] .convert-freeze-icon,
+html[data-ecogreen-appearance="light"] .notification-icon,
+html[data-ecogreen-appearance="light"] .leaderboard-heading-icon {
+    background: var(--soft-blue);
+    color: #365F84;
+}
+
+html[data-ecogreen-appearance="light"] .podium-card--first .podium-medal,
+html[data-ecogreen-appearance="light"] .podium-card--first .podium-points {
+    color: #76591D;
+}
+
+html[data-ecogreen-appearance="light"] .podium-card--second .podium-medal {
+    color: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] .podium-card--third .podium-medal {
+    color: #8B5635;
+}
+
+html[data-ecogreen-appearance="light"] .leaderboard-row--current-user {
+    background: var(--soft-green);
+}
+
+html[data-ecogreen-appearance="light"] .notifications-overlay {
+    background: rgba(41, 39, 36, 0.32);
+}
+
+html[data-ecogreen-appearance="light"] .notifications-panel {
+    background: var(--bg);
+    border-color: var(--panel-border);
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] .notifications-close,
+html[data-ecogreen-appearance="light"] .notification-delete {
+    color: var(--muted);
+}
+
+html[data-ecogreen-appearance="light"] .settings-action-row--danger,
+html[data-ecogreen-appearance="light"] .settings-delete-panel {
+    background: #F9E8E5;
+    border-color: #E8BDB6;
+    color: #7A271A;
+}
+
+html[data-ecogreen-appearance="light"] .settings-delete-panel h2,
+html[data-ecogreen-appearance="light"] .settings-delete-panel > div > p {
+    color: #7A271A;
+}
+
+html[data-ecogreen-appearance="light"] .settings-delete-button {
+    background: #A8322A;
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] .settings-toast,
+html[data-ecogreen-appearance="light"] .toast-message {
+    background: var(--green);
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] .app-flash-message {
+    background: var(--soft-green);
+    color: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] .app-flash-message--error {
+    background: #F9E8E5;
+    border-color: #E8BDB6;
+    color: #7A271A;
+}
+
+html[data-ecogreen-appearance="light"] .primary-action-button:disabled,
+html[data-ecogreen-appearance="light"] .convert-buy-button:disabled {
+    background: #E8E2D8;
+    color: var(--muted);
+}
+
+html[data-ecogreen-appearance="light"] .auth-message--error {
+    color: #7A271A;
+    background: #FFF1F0;
+}
+
+html[data-ecogreen-appearance="light"] body:has(.auth-field) {
+    background: var(--bg);
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] body:has(.auth-field) .wrapper,
+html[data-ecogreen-appearance="light"] body:has(.auth-field) h1 {
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] body:has(.auth-field) .auth-field:not(.has-error) label {
+    background: var(--green);
+}
+
+html[data-ecogreen-appearance="light"] body:has(.auth-field) .auth-field:not(.has-error) label svg {
+    fill: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] body:has(.auth-field) .auth-field:not(.has-error) input {
+    background: #ffffff;
+    color: var(--text);
+}
+
+html[data-ecogreen-appearance="light"] body:has(.auth-field) button {
+    background: var(--green);
+    color: #ffffff;
+}
+
+html[data-ecogreen-appearance="light"] body:has(.auth-field) a {
+    color: #365F84;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body * {
+        transition-duration: 0.01ms !important;
+    }
+}

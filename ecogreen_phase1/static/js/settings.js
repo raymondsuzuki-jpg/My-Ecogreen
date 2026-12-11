@@ -19,14 +19,23 @@
 
     const appearanceButtons = document.querySelectorAll("[data-appearance]");
     const appearanceStatus = document.getElementById("appearance-status");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
     function setAppearance(appearance) {
+        if (!["light", "dark"].includes(appearance)) {
+            return;
+        }
+
         appearanceButtons.forEach((button) => {
             const selected = button.dataset.appearance === appearance;
             button.setAttribute("aria-pressed", String(selected));
         });
 
         document.documentElement.dataset.ecogreenAppearance = appearance;
+
+        if (themeColor) {
+            themeColor.content = appearance === "light" ? "#FAF9F6" : "#090d0b";
+        }
 
         if (appearanceStatus) {
             appearanceStatus.textContent = `${appearance[0].toUpperCase()}${appearance.slice(1)} appearance selected. This preference is saved on this device.`;
@@ -39,10 +48,10 @@
         }
     }
 
-    let savedAppearance = "system";
+    let savedAppearance = "light";
     try {
         const storedAppearance = localStorage.getItem("ecogreenAppearance");
-        if (["light", "dark", "system"].includes(storedAppearance)) {
+        if (["light", "dark"].includes(storedAppearance)) {
             savedAppearance = storedAppearance;
         }
     } catch (error) {

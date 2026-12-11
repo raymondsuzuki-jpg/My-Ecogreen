@@ -1,43 +1,44 @@
 @import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 * {
+    box-sizing: border-box;
     margin: 0;
-    padding:0;
+    padding: 0;
 }
 
 :root {
-    --accent-color:rgb(98, 212, 59);
+    --accent-color: rgb(98, 212, 59);
     --base-color: rgba(7, 56, 13, 0.589);
     --text-color: rgb(42, 233, 25);
-    --input-color:rgb(25, 87, 25);
-
+    --input-color: rgb(25, 87, 25);
+    --error-color: #b42318;
+    --error-background: #fff1f0;
 }
 
 html {
+    min-height: 100%;
     font-family: "Playfair Display", serif;
     font-size: 14px;
-    color : var(--text-color);
+    color: var(--text-color);
     text-align: center;
-
-
 }
 
 body {
     min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
     background-image: url(images/background.jpg);
     background-size: cover;
     background-position: center;
-    overflow:hidden;  
-    align-items: center;  
 }
 
-.wrapper { 
+.wrapper {
     color: var (var(--text-color));
     height: 100vh;
     width : max (40%, 600px);  
     border-radius: 0 20px 20px 0;
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 
@@ -46,118 +47,154 @@ body {
 h1 {
     color: whitesmoke;
     margin-bottom: 20px;
-    justify-content: center;
+    color: whitesmoke;
     font-size: 3rem;
     font-weight: 300;
     text-transform: uppercase;
-
 }
+
 form {
+    display: flex;
+    flex-direction: column;
     align-items: center;
     width: min(400px,100%);
     margin-bottom: 20px;
+}
+
+form > .auth-field {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+}
+
+form label {
     display: flex;
-    flex-direction:column;
+    grid-column: 1;
+    grid-row: 1;
+    flex-shrink: 0;
     align-items: center;
-    gap:10px;
-}
-
-
-
-
-form > div{
-    width:100%;
-    display:flex;
     justify-content: center;
-    flex-shrink:0;
-    height:50px;
-    width:50px;
-    fill: var(--base-color);
-    
-}
-
-form label{
-
-    flex-shrink:0;
-    height:50px;
-    width:50px;
-   align-items:center;
-   font-size:1.5rem;
-   font-weight: 500;
-}
-
-p{
-    margin-top: 20px;
-}
-
-.wrapper input {
-    justify-content: center;
-    color:var(--input-color);
-    height : 25px;
-    border-radius: 15px;
-    padding : 5px;
-    font-size:1.2rem;
-    border:2px;
-
-}
-
-form input:hover {
-    border: 2px solid var(--accent-color);
-        transition: all 0.5s ease-in;
-}
-form input:focus {
-    outline: none;
-    border: 3px solid var(--text-color);
-}
-div:has(input:focus) > label{
-    border: 2px solid var(--text-color);
-    border-radius: 15px;
+    width: 50px;
+    height: 50px;
     background-color: var(--base-color);
+    border-radius: 10px 0 0 10px;
+}
+
+.auth-field input {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 5px 10px;
+    color: var(--input-color);
+    font: inherit;
+    font-size: 1.1rem;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 2px solid var(--input-color);
+    border-radius: 0 10px 10px 0;
+}
+
+.auth-field input:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
+}
+
+.auth-field:focus-within label {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
+}
+
+.auth-field.has-error label {
+    color: var(--error-color);
+    background-color: #fee4e2;
+    border: 2px solid var(--error-color);
+    border-right: 0;
+}
+
+.auth-field.has-error label svg {
+    fill: var(--error-color);
+}
+
+.auth-field.has-error input {
+    color: #7a271a;
+    background-color: var(--error-background);
+    border: 2px solid var(--error-color);
+}
+
+.auth-field.has-error input:focus,
+.auth-field.has-error:focus-within label {
+    outline-color: var(--error-color);
+}
+
+.field-error {
+    grid-column: 2;
+    margin-top: 4px;
+    color: var(--error-color);
+    font-size: 0.85rem;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.auth-message {
+    width: min(400px, 100%);
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.auth-message--error {
+    color: #7a271a;
+    background-color: var(--error-background);
+    border: 1px solid var(--error-color);
+}
+
+.auth-message--success {
+    color: #14532d;
+    background-color: #ecfdf3;
+    border: 1px solid #16a34a;
 }
 
 button {
     width: 150px;
     margin-top: 18px;
-    padding:15px 8%;
-    background-color: var(--accent-color);
+    padding: 15px 8%;
     color: white;
+    font-size: 16px;
+    background-color: var(--accent-color);
     border: none;
     border-radius: 5px;
-    font-size: 16px;
-        transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
 }
+
 button:hover {
     background-color: var(--base-color);
-    cursor:pointer;
+    cursor: pointer;
     transform: scale(1.05);
-
 }
-
 
 a {
-    color:red;
-    
+    color: rgb(57, 129, 255);
 }
 
-@media (max-width: 110px) {
+p {
+    margin-top: 20px;
+}
+
+.auth-message,
+.field-error {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
     .wrapper {
-        width: min (600px,100%);
+        width: 100%;
         border-radius: 0;
     }
 }
-
-form div.incorrect label{
-    color:red;
-    background-color:rgba(255, 100, 100, 0.789);
-
-}
-form div.incorrect input {
-    color: red;
-    border-color: #f06272;
-    font-size: 0.8rem;
-    margin-top: 5px;
-
-}
-
-
-

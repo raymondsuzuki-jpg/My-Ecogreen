@@ -1,7 +1,7 @@
-"""EcoGreen Flask application with SQLite authentication and Community storage."""
 
 import hmac
 import os
+import re
 import secrets
 import sqlite3
 import uuid
@@ -21,11 +21,7 @@ app = Flask(__name__)
 app.config.from_object(Config)
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
-@app.before_request
-def auto_login_dev():
-    # ONLY run if explicitly in local development mode
-    if os.getenv("FLASK_ENV") == "development" and "user_id" not in session:
-        session["user_id"] = 1  # ID of your test user in the database
+
 
 # SQLite is built into Python. Flask already includes Werkzeug for password hashing.
 init_db(app)
@@ -232,20 +228,42 @@ def signup():
     if g.user is not None:
         return redirect(url_for("home"))
 
+    form_values = {"firstname": "", "email": ""}
+    field_errors = {}
+
     if request.method == "POST":
         full_name = request.form.get("firstname", "").strip()
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         repeated_password = request.form.get("repeat-password", "")
+        form_values = {"firstname": full_name, "email": email}
 
-        if not full_name or len(full_name) > 80:
-            flash("Enter a name between 1 and 80 characters.", "error")
-        elif "@" not in email or len(email) > 254:
-            flash("Enter a valid email address.", "error")
+        if not full_name:
+            field_errors["firstname"] = "Full Name must be filled."
+        elif len(full_name) > 80:
+            field_errors["firstname"] = "Name must be 80 characters or fewer."
+        elif len(full_name) < 3:
+            field_errors["firstname"] = "Name must be at least 3 characters long."
+
+        if not email:
+            field_errors["email"] = "Email must be filled."
+        elif len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            field_errors["email"] = "Enter a valid email address."
+
+        if not password:
+            field_errors["password"] = "Enter a valid password."
         elif len(password) < 8:
-            flash("Your password must contain at least 8 characters.", "error")
-        elif password != repeated_password:
-            flash("The passwords do not match.", "error")
+            field_errors["password"] = "Password must contain at least 8 characters."
+
+        if not repeated_password:
+            field_errors["repeat-password"] = "This field must be filled."
+        elif password and password != repeated_password:
+            mismatch_message = "Passwords do not match."
+            field_errors["password"] = mismatch_message
+            field_errors["repeat-password"] = mismatch_message
+
+        if field_errors:
+            flash("Please correct the highlighted fields.", "error")
         else:
             db = get_db()
             try:
@@ -258,7 +276,8 @@ def signup():
                 )
                 db.commit()
             except sqlite3.IntegrityError:
-                flash("An account with that email already exists. Log in instead.", "error")
+                field_errors["email"] = "An account with that email already exists. Log in instead."
+                flash(field_errors["email"], "error")
             else:
                 session.clear()
                 session["user_id"] = cursor.lastrowid
@@ -267,7 +286,11 @@ def signup():
                 flash("Your EcoGreen account has been created.", "success")
                 return redirect(url_for("home"))
 
-    return render_template("signup.html")
+    return render_template(
+        "signup.html",
+        field_errors=field_errors,
+        form_values=form_values,
+    )
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -275,25 +298,48 @@ def login():
     if g.user is not None:
         return redirect(url_for("home"))
 
+    form_values = {"email": ""}
+    field_errors = {}
+
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
-        user = get_db().execute(
-            "SELECT id, password_hash FROM users WHERE email = ? COLLATE NOCASE",
-            (email,),
-        ).fetchone()
+        form_values = {"email": email}
 
-        if user is None or not check_password_hash(user["password_hash"], password):
-            flash("Email or password is incorrect.", "error")
+        if not email:
+            field_errors["email"] = "This field must be filled."
+        elif len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            field_errors["email"] = "Enter a valid email address."
+
+        if not password:
+            field_errors["password"] = "This field must be filled."
+
+        if field_errors:
+            flash("Please correct the highlighted fields.", "error")
         else:
-            session.clear()
-            session["user_id"] = user["id"]
-            session["csrf_token"] = secrets.token_urlsafe(32)
-            session.permanent = True
-            flash("Welcome back to EcoGreen.", "success")
-            return redirect(url_for("home"))
+            user = get_db().execute(
+                "SELECT id, password_hash FROM users WHERE email = ? COLLATE NOCASE",
+                (email,),
+            ).fetchone()
 
-    return render_template("login.html")
+            if user is None or not check_password_hash(user["password_hash"], password):
+                mismatch_message = "Email and password do not match."
+                field_errors["email"] = mismatch_message
+                field_errors["password"] = mismatch_message
+                flash(mismatch_message, "error")
+            else:
+                session.clear()
+                session["user_id"] = user["id"]
+                session["csrf_token"] = secrets.token_urlsafe(32)
+                session.permanent = True
+                flash("Welcome back to EcoGreen.", "success")
+                return redirect(url_for("home"))
+
+    return render_template(
+        "login.html",
+        field_errors=field_errors,
+        form_values=form_values,
+    )
 
 
 @app.route("/logout", methods=["POST"])
