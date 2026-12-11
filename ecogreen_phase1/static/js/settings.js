@@ -102,28 +102,62 @@
 
     const feedbackForm = document.getElementById("settings-feedback-form");
     const feedbackStatus = document.getElementById("feedback-status");
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || "";
 
     if (feedbackForm) {
-        feedbackForm.addEventListener("submit", (event) => {
+        feedbackForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
             const message = document.getElementById("feedback-message");
+            const publicFeedback = document.getElementById("feedback-public");
             if (!selectedRating && !message.value.trim()) {
                 showToast("Choose a star rating or enter feedback first.");
                 return;
             }
 
+            const submitButton = feedbackForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
             if (feedbackStatus) {
-                feedbackStatus.textContent = "Demo feedback prepared. It has not been sent or saved to a server.";
+                feedbackStatus.textContent = "Saving your feedback...";
             }
-            feedbackForm.reset();
-            selectedRating = 0;
-            ratingButtons.forEach((button) => {
-                button.classList.remove("is-selected");
-                button.textContent = "☆";
-                button.setAttribute("aria-pressed", "false");
-            });
-            showToast("Thanks for your feedback. Server submission will be added with the backend.");
+
+            try {
+                const response = await fetch("/api/feedback", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": csrfToken
+                    },
+                    body: JSON.stringify({
+                        rating: selectedRating || null,
+                        message: message.value.trim(),
+                        is_public: publicFeedback.checked
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Feedback could not be saved.");
+                }
+
+                if (feedbackStatus) {
+                    feedbackStatus.textContent = result.message;
+                }
+                feedbackForm.reset();
+                selectedRating = 0;
+                ratingButtons.forEach((button) => {
+                    button.classList.remove("is-selected");
+                    button.textContent = "☆";
+                    button.setAttribute("aria-pressed", "false");
+                });
+                showToast("Your feedback has been saved.");
+            } catch (error) {
+                if (feedbackStatus) {
+                    feedbackStatus.textContent = error.message;
+                }
+                showToast(error.message);
+            } finally {
+                submitButton.disabled = false;
+            }
         });
     }
 

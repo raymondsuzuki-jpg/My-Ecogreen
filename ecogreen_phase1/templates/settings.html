@@ -19,9 +19,9 @@
     <section class="settings-panel settings-account-summary" aria-labelledby="signed-in-heading">
         <div>
             <h2 id="signed-in-heading">Signed in as</h2>
-            <p>{{ user_email|default('demo@ecogreen.local') }}</p>
+            <p>{{ user_email }}</p>
         </div>
-        <span class="settings-account-status">Demo account</span>
+        <span class="settings-account-status">Registered account</span>
     </section>
 
     <section class="settings-panel" aria-labelledby="appearance-heading">
@@ -66,6 +66,7 @@
             <p>Tell us what you think about EcoGreen.</p>
         </div>
         <form id="settings-feedback-form" class="settings-feedback-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <fieldset class="settings-rating-fieldset">
                 <legend class="settings-visually-hidden">Rate EcoGreen from one to five stars</legend>
                 <div class="settings-stars" role="group" aria-label="Rating from one to five stars">
@@ -81,7 +82,7 @@
                 <span>Make my feedback public</span>
             </label>
             <button class="settings-primary-button" type="submit">➤ &nbsp; Send Feedback</button>
-            <p class="settings-help-text" id="feedback-status" aria-live="polite">Feedback is currently stored only in this page session.</p>
+            <p class="settings-help-text" id="feedback-status" aria-live="polite">Feedback is saved securely to your EcoGreen account.</p>
         </form>
     </section>
 
@@ -93,7 +94,10 @@
             <button class="settings-action-row" type="button" data-settings-action="Partner dashboard"><span>▦</span>Partner dashboard<span class="settings-action-arrow">›</span></button>
             <button class="settings-action-row settings-action-row--green" type="button" data-settings-action="Account details"><span>♙</span>Account details<span class="settings-action-arrow">›</span></button>
             <button class="settings-action-row settings-action-row--green" type="button" data-settings-action="Feature tour"><span>◎</span>Take the feature tour<span class="settings-action-arrow">›</span></button>
-            <button class="settings-action-row settings-action-row--danger" type="button" data-settings-action="Logout"><span>⇥</span>Logout<span class="settings-action-arrow">›</span></button>
+            <form class="settings-logout-form" method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="settings-action-row settings-action-row--danger" type="submit"><span>⇥</span>Logout<span class="settings-action-arrow">›</span></button>
+            </form>
         </div>
     </section>
 

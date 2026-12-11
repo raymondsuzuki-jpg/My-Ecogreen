@@ -528,3 +528,36 @@ h3 {
     .module-grid { grid-template-columns: 1fr 1fr; }
     .quiet-label { display: none; }
 }
+
+.app-flash-messages {
+    display: grid;
+    gap: 8px;
+    width: min(100% - 36px, 1120px);
+    margin: 14px auto 0;
+}
+
+.app-flash-message {
+    padding: 10px 13px;
+    margin: 0;
+    border: 1px solid #286849;
+    border-radius: 10px;
+    background: #103525;
+    color: #a8f0c7;
+    font-size: 12px;
+}
+
+.app-flash-message--error {
+    border-color: #713d49;
+    background: #35191f;
+    color: #ffc3cb;
+}
+
+.settings-logout-form {
+    width: 100%;
+    margin: 0;
+}
+
+.settings-logout-form .settings-action-row {
+    width: 100%;
+    text-align: left;
+}

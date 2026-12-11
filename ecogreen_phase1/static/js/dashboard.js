@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            showToast("Demo only: no EcoPoints have been transferred. Backend transfer functionality comes later.");
+            
         });
     }
 

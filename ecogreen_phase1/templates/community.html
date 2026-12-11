@@ -17,7 +17,7 @@
     </div>
 
     <section class="community-composer card" aria-label="Share a green action">
-        <form id="community-post-form">
+        <form id="community-post-form" enctype="multipart/form-data" data-create-url="{{ url_for('create_community_post') }}">
             <label class="visually-hidden" for="post-message">
                 What green action did you take today?
             </label>
@@ -39,7 +39,7 @@
                 </select>
 
                 <div class="photo-control">
-                    <input id="post-photo" name="photo" type="file" accept="image/*">
+                    <input id="post-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
                     <label class="photo-button" for="post-photo">
                         <span aria-hidden="true">▧</span>
                         <span>Photo</span>
@@ -52,16 +52,17 @@
                 <span aria-hidden="true">➤</span>
                 Post an Action
             </button>
+            <p class="community-form-status" id="community-form-status" role="status" aria-live="polite"></p>
         </form>
     </section>
 
     <section class="community-feed" id="community-feed" aria-label="Community actions">
         {% for post in community_posts %}
-        <article class="community-post" data-post-card>
+        <article class="community-post" data-post-card data-post-id="{{ post.id }}">
             <header class="post-header">
                 <div class="post-avatar" aria-hidden="true">{{ post.initial }}</div>
                 <div class="post-author">
-                    <strong>{{ post.name }}</strong>
+                    <strong>{{ post.author_name }}</strong>
                     <small>{{ post.time }}</small>
                 </div>
                 <span class="category-pill category-{{ post.category_class }}">
@@ -72,15 +73,38 @@
             <p class="post-message">{{ post.message }}</p>
 
             {% if post.photo_url %}
-            <img class="post-photo" src="{{ post.photo_url }}" alt="Photo attached to {{ post.name }}'s green action">
+            <img class="post-photo" src="{{ post.photo_url }}" alt="Photo attached to {{ post.author_name }}'s green action">
             {% endif %}
 
             <footer class="post-footer">
-                <button class="like-button" type="button" data-like-button aria-pressed="false">
-                    <span class="like-heart" aria-hidden="true">♡</span>
+                <button class="like-button" type="button" data-like-button data-like-url="{{ url_for('toggle_post_like', post_id=post.id) }}" aria-pressed="{{ 'true' if post.liked_by_user else 'false' }}">
+                    <span class="like-heart" aria-hidden="true">{{ '♥' if post.liked_by_user else '♡' }}</span>
                     <span class="like-count">{{ post.likes }}</span>
                 </button>
+                <button class="comment-toggle-button" type="button" data-comment-toggle aria-expanded="false">
+                    <span aria-hidden="true">▤</span>
+                    <span class="comment-count">{{ post.comment_count }}</span>
+                    <span>Comments</span>
+                </button>
             </footer>
+
+            <section class="post-comments" data-comments-panel hidden aria-label="Comments">
+                <div class="comments-list" data-comments-list>
+                    {% for comment in post.comments %}
+                    <article class="community-comment">
+                        <strong>{{ comment.author_name }}</strong>
+                        <p>{{ comment.body }}</p>
+                        <small>{{ comment.time_label }}</small>
+                    </article>
+                    {% endfor %}
+                </div>
+                <form class="comment-form" data-comment-form data-comment-url="{{ url_for('add_post_comment', post_id=post.id) }}">
+                    <label class="visually-hidden" for="comment-{{ post.id }}">Write a comment</label>
+                    <input id="comment-{{ post.id }}" name="body" type="text" maxlength="500" placeholder="Write a comment..." required>
+                    <button type="submit">Send</button>
+                </form>
+                <p class="comment-status" data-comment-status role="status" aria-live="polite"></p>
+            </section>
         </article>
         {% else %}
         <div class="community-empty card">
